@@ -1,0 +1,241 @@
+<div align="center">
+
+# 🔐 Simulasi Enkripsi Pesan Instan
+
+### Aritmetika Modular & Bilangan Prima pada Sistem Enkripsi Berbasis Web
+
+*Melihat langsung bagaimana pesan "A" berubah menjadi **2790** lalu kembali menjadi "A".*
+
+<br>
+
+[![Coba Live Demo](https://img.shields.io/badge/🚀_COBA_LIVE_DEMO-Buka_Simulasi_Web-38BDF8?style=for-the-badge)](https://syahrehan228-maker.github.io/REHAN-SYAH-VAHLEVI/index.html)
+
+<br>
+
+![Matematika Diskrit](https://img.shields.io/badge/Matematika-Diskrit-8B5CF6?style=flat-square)
+![Kriptografi](https://img.shields.io/badge/Topik-Kriptografi_RSA-10B981?style=flat-square)
+![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Tanpa Framework](https://img.shields.io/badge/Dependensi-Nol-38BDF8?style=flat-square)
+
+<br>
+
+<img src="Poster_Cryptography.png" alt="Poster Akademik" width="720">
+
+</div>
+
+---
+
+## 📑 Daftar Isi
+
+[Tentang Proyek](#-tentang-proyek) · [Fitur](#-fitur-unggulan) · [Cara Kerja](#-cara-kerja) · [Konsep Matematika](#-konsep-matematika) · [Contoh Perhitungan](#-contoh-perhitungan) · [Simulasi Penyabot](#-simulasi-penyabot) · [Menjalankan](#-menjalankan-proyek) · [Struktur](#-struktur-repositori) · [Catatan](#-catatan-penting) · [Penulis](#-penulis)
+
+---
+
+## 💡 Tentang Proyek
+
+Setiap hari miliaran pesan instan dikirim lewat jaringan yang bisa disadap. Keamanannya bertumpu pada satu ide matematika sederhana namun kuat:
+
+> **Mengalikan dua bilangan prima itu mudah, tetapi memecah hasilnya kembali menjadi dua bilangan prima itu sangat sulit.**
+
+Proyek ini adalah **simulasi interaktif** yang membuat ide tersebut bisa dilihat dan dicoba. Kamu mengetik pesan, lalu menyaksikan pesan itu diacak menjadi sandi di jaringan, dan akhirnya dibuka kembali oleh penerima menggunakan kunci privat. Kamu juga bisa berperan sebagai penyabot yang mengubah sandi di tengah jalan.
+
+Proyek ini dibuat sebagai **poster akademik mata kuliah Matematika Diskrit** dengan topik **Teknik Bilangan**.
+
+### 🎯 Tujuan
+
+| | |
+|---|---|
+| 🧩 **Memodelkan** | algoritma enkripsi kunci publik dengan bilangan prima dan kongruensi modular |
+| 🎬 **Memvisualisasikan** | proses enkripsi dan dekripsi secara real-time dalam simulasi pengiriman pesan berbasis web |
+
+---
+
+## ✨ Fitur Unggulan
+
+| | Fitur | Penjelasan |
+|:--:|---|---|
+| 🔢 | **Pilih bilangan prima sendiri** | Tentukan `p` dan `q`, atau tekan *Acak pasangan* untuk mencoba kombinasi lain. Semua kunci dihitung dinamis, bukan angka tetap |
+| ⚙️ | **Kunci otomatis** | `n`, `φ(n)`, `e`, dan `d` dihitung seketika |
+| 📱 | **Simulasi pengirim → penerima** | Pesan mengalir lewat jaringan dengan animasi paket sandi |
+| 🕵️ | **Mode "Intip sebagai Hacker"** | Lihat apa yang sebenarnya terbaca oleh penyadap: hanya angka acak |
+| 🛠️ | **Simulasi penyabot** | Tahan paket di jaringan, ubah 1 digit sandi, lalu lihat pesan di HP penerima menjadi rusak |
+| 🔓 | **Dekripsi otomatis atau manual** | Buka pesan dengan kunci privat `d` saat kamu siap |
+| 📊 | **Rincian per karakter** | Tabel perhitungan `m → c → m` untuk setiap huruf |
+| ↺ | **Tombol Reset** | Setiap HP punya tombol Reset untuk mengulang simulasi dari awal |
+| 🎯 | **Uji Contoh Poster** | Satu klik untuk mereproduksi contoh "A" pada poster |
+
+---
+
+## 🔄 Cara Kerja
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant S as 📱 Pengirim
+    participant N as 🌐 Jaringan
+    participant H as 🕵️ Penyadap
+    participant R as 📱 Penerima
+
+    R->>S: Kirim kunci publik (e, n)
+    Note over S: Pesan "A" menjadi m = 65
+    S->>S: Enkripsi: c = m^e mod n
+    S->>N: Kirim sandi c = 2790
+    N-->>H: Hanya terlihat angka 2790
+    N->>R: Sandi c = 2790 tiba
+    R->>R: Dekripsi: m = c^d mod n
+    Note over R: m = 65 menjadi "A"
+```
+
+Kunci publik `(e, n)` boleh diketahui siapa saja. Kunci privat `d` hanya dimiliki penerima.
+
+---
+
+## 🧮 Konsep Matematika
+
+| Langkah | Tujuan | Rumus | Konsep Diskrit |
+|:--:|---|---|---|
+| **1** | Pilih dua bilangan prima berbeda | `p`, `q` | Bilangan prima |
+| **2** | Hitung modulus | `n = p × q` | Perkalian |
+| **3** | Hitung fungsi Euler | `φ(n) = (p−1)(q−1)` | Teorema Euler |
+| **4** | Pilih kunci publik `e` | `FPB(e, φ(n)) = 1` | Algoritma Euclidean |
+| **5** | Hitung kunci privat `d` | `e · d ≡ 1 (mod φ(n))` | Invers modulo |
+| **6** | 🔒 **Enkripsi** | `c ≡ mᵉ (mod n)` | Kongruensi modular |
+| **7** | 🔓 **Dekripsi** | `m ≡ cᵈ (mod n)` | Kongruensi modular |
+
+> 🔑 **Kunci publik:** `(e, n)`  ·  **Kunci privat:** `(d, n)`
+
+---
+
+## 🧪 Contoh Perhitungan
+
+Contoh ini sama dengan yang tampil di poster. Coba langsung dengan tombol **Uji Contoh Poster** di simulasi.
+
+### Kunci
+
+| Simbol | Nilai | Asal |
+|:--:|:--:|---|
+| `p`, `q` | **61**, **53** | Dua bilangan prima pilihan |
+| `n` | **3233** | 61 × 53 |
+| `φ(n)` | **3120** | 60 × 52 |
+| `e` | **17** | FPB(17, 3120) = 1 |
+| `d` | **2753** | 17 × 2753 = 46801 = 15 × 3120 + 1 |
+
+### Perjalanan Pesan
+
+```
+   "A"    ──▶    65    ──▶    2790    ──▶    65    ──▶    "A"
+ Plaintext      ASCII      Ciphertext      Hasil        Pesan
+                 (m)      65¹⁷ mod 3233   2790²⁷⁵³       utuh
+                                          mod 3233
+```
+
+| Tahap | Perhitungan | Hasil |
+|---|---|:--:|
+| Pesan | Huruf **A** dalam ASCII | `m = 65` |
+| 🔒 Enkripsi | 65¹⁷ mod 3233 | `c = 2790` |
+| 🌐 Di jaringan | Penyadap hanya melihat | `2790` |
+| 🔓 Dekripsi | 2790²⁷⁵³ mod 3233 | `m = 65` |
+| Pesan akhir | ASCII 65 | **"A"** ✅ |
+
+<details>
+<summary><b>🔍 Mengapa kunci ini benar? (klik untuk melihat pembuktian)</b></summary>
+
+<br>
+
+- **61 dan 53 adalah bilangan prima**, sehingga `φ(n) = (61−1)(53−1) = 3120`.
+- **17 cocok sebagai `e`** karena 17 prima dan tidak habis membagi 3120, jadi FPB(17, 3120) = 1.
+- **2753 adalah invers dari 17 modulo 3120** karena 17 × 2753 = 46801 = 15 × 3120 + 1, yaitu `e · d ≡ 1 (mod φ(n))`.
+- Karena itu `(mᵉ)ᵈ ≡ m (mod n)`, sehingga dekripsi selalu mengembalikan pesan semula.
+
+</details>
+
+---
+
+## 🛠️ Simulasi Penyabot
+
+Apa yang terjadi kalau sandi diubah di tengah jalan? Fitur ini menjawabnya.
+
+**Cara mencoba:**
+
+1. Centang **"Aktifkan penyabot"** di kartu *Jaringan dan penyadap*.
+2. Kirim pesan. Paket akan **ditahan** di jaringan.
+3. Ubah angka sandi sendiri, atau klik **"Ubah 1 digit otomatis"**.
+4. Klik **"Teruskan ke penerima"**.
+
+**Hasilnya** (contoh pesan "A"):
+
+| | Sandi | Dekripsi | Pesan |
+|---|:--:|---|:--:|
+| ✅ Normal | `2790` | 2790²⁷⁵³ mod 3233 | **65 → "A"** |
+| ❌ Diubah 1 digit | `2791` | 2791²⁷⁵³ mod 3233 | **768 → pesan rusak** |
+
+Berubah satu digit saja sudah membuat hasil dekripsi sama sekali berbeda dari pesan asli, dan gelembung pesan di HP penerima berubah **merah** dengan tulisan *"Pesan RUSAK"*.
+
+> 💡 **Pelajaran penting:** RSA murni menjaga **kerahasiaan** pesan (penyadap tidak bisa membacanya), tetapi **tidak menjamin keutuhan** pesan. Penerima tidak otomatis tahu bahwa sandi telah diubah. Karena itu sistem nyata menambahkan **tanda tangan digital** atau **MAC** untuk mendeteksi manipulasi.
+
+---
+
+## 🚀 Menjalankan Proyek
+
+### ☁️ Langsung di browser
+
+Klik tombol **Coba Live Demo** di bagian atas halaman ini.
+
+### 💻 Secara lokal
+
+```bash
+# 1. Clone repositori
+git clone https://github.com/syahrehan228-maker/REHAN-SYAH-VAHLEVI.git
+
+# 2. Masuk ke folder
+cd REHAN-SYAH-VAHLEVI
+
+# 3. Buka index.html di browser favoritmu
+```
+
+Tidak perlu instalasi, server, atau `npm`. Cukup satu file `index.html`.
+
+---
+
+## 📁 Struktur Repositori
+
+```
+REHAN-SYAH-VAHLEVI/
+├── 📄 index.html               # Aplikasi simulasi (HTML + CSS + JavaScript)
+├── 🖼️ Poster_Cryptography.png  # Poster akademik
+└── 📘 README.md                # Dokumentasi
+```
+
+---
+
+## ⚠️ Catatan Penting
+
+> **Proyek ini untuk edukasi.** Bilangan prima yang dipakai sengaja kecil supaya perhitungannya mudah diikuti. Dengan angka sekecil ini, enkripsi bisa dibobol dalam sekejap, sehingga **tidak aman untuk data nyata**. RSA sungguhan memakai bilangan prima ratusan digit.
+
+Syarat simulasi: `p ≠ q` dan `n = p × q ≥ 128` agar seluruh kode ASCII dapat dienkripsi.
+
+---
+
+## ✅ Kesimpulan
+
+Penerapan bilangan prima dan aritmetika modular terbukti mampu mengamankan pertukaran pesan digital secara **efektif**, **cepat**, dan **akurat** dari risiko pembacaan oleh pihak yang tidak berwenang.
+
+---
+
+## 👤 Penulis
+
+<div align="center">
+
+**Rehan Syah Vahlevi**
+
+NIM `F1E126073` · Kelas `R-001`
+
+Program Studi Sistem Informasi — Universitas Jambi
+
+<br>
+
+*Dibuat untuk mata kuliah Matematika Diskrit* 🎓
+
+</div>
