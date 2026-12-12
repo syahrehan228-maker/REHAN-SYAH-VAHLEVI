@@ -1,3 +1,6 @@
+Salin semua isi kotak ini, lalu di GitHub buka README.md, klik ikon pensil, hapus isi lama, tempel, dan **Commit changes**.
+
+````markdown
 <div align="center">
 
 # 🔐 Simulasi Enkripsi Pesan Instan
@@ -29,7 +32,7 @@
 
 ## 📑 Daftar Isi
 
-[Tentang Proyek](#-tentang-proyek) · [Fitur](#-fitur-unggulan) · [Cara Kerja](#-cara-kerja) · [Konsep Matematika](#-konsep-matematika) · [Contoh Perhitungan](#-contoh-perhitungan) · [Simulasi Penyabot](#-simulasi-penyabot) · [Menjalankan](#-menjalankan-proyek) · [Struktur](#-struktur-repositori) · [Catatan](#-catatan-penting) · [Penulis](#-penulis)
+[Tentang Proyek](#-tentang-proyek) · [Fitur](#-fitur-unggulan) · [Panduan Pemula](#-panduan-untuk-pemula) · [Cara Kerja](#-cara-kerja) · [Konsep Matematika](#-konsep-matematika) · [Contoh Perhitungan](#-contoh-perhitungan) · [Simulasi Penyabot](#-simulasi-penyabot) · [Menjalankan](#-menjalankan-proyek) · [Struktur](#-struktur-repositori) · [Catatan](#-catatan-penting) · [Penulis](#-penulis)
 
 ---
 
@@ -39,7 +42,7 @@ Setiap hari miliaran pesan instan dikirim lewat jaringan yang bisa disadap. Keam
 
 > **Mengalikan dua bilangan prima itu mudah, tetapi memecah hasilnya kembali menjadi dua bilangan prima itu sangat sulit.**
 
-Proyek ini adalah **simulasi interaktif** yang membuat ide tersebut bisa dilihat dan dicoba. Kamu mengetik pesan, lalu menyaksikan pesan itu diacak menjadi sandi di jaringan, dan akhirnya dibuka kembali oleh penerima menggunakan kunci privat. Kamu juga bisa berperan sebagai penyabot yang mengubah sandi di tengah jalan.
+Proyek ini adalah **simulasi interaktif** yang membuat ide tersebut bisa dilihat dan dicoba. Kamu mengetik pesan, lalu menyaksikan pesan itu diacak menjadi sandi di jaringan, dan akhirnya dibuka kembali oleh penerima menggunakan kunci privat. Kamu juga bisa berperan sebagai penyabot yang mengubah sandi di tengah jalan. Tersedia legenda parameter, kamus istilah, dan panduan fitur agar pengunjung awam mudah mengikutinya.
 
 Proyek ini dibuat sebagai **poster akademik mata kuliah Matematika Diskrit** dengan topik **Teknik Bilangan**.
 
@@ -56,15 +59,44 @@ Proyek ini dibuat sebagai **poster akademik mata kuliah Matematika Diskrit** den
 
 | | Fitur | Penjelasan |
 |:--:|---|---|
-| 🔢 | **Pilih bilangan prima sendiri** | Tentukan `p` dan `q`, atau tekan *Acak pasangan* untuk mencoba kombinasi lain. Semua kunci dihitung dinamis, bukan angka tetap |
+| 🔢 | **Pilih bilangan prima sendiri** | Pakai *Preset pasangan prima*, isi `p` dan `q` di *Kunci kustom*, atau klik dua prima di Saringan Eratosthenes |
 | ⚙️ | **Kunci otomatis** | `n`, `φ(n)`, `e`, dan `d` dihitung seketika |
-| 📱 | **Simulasi pengirim → penerima** | Pesan mengalir lewat jaringan dengan animasi paket sandi |
-| 🕵️ | **Mode "Intip sebagai Hacker"** | Lihat apa yang sebenarnya terbaca oleh penyadap: hanya angka acak |
-| 🛠️ | **Simulasi penyabot** | Tahan paket di jaringan, ubah 1 digit sandi, lalu lihat pesan di HP penerima menjadi rusak |
-| 🔓 | **Dekripsi otomatis atau manual** | Buka pesan dengan kunci privat `d` saat kamu siap |
-| 📊 | **Rincian per karakter** | Tabel perhitungan `m → c → m` untuk setiap huruf |
-| ↺ | **Tombol Reset** | Setiap HP punya tombol Reset untuk mengulang simulasi dari awal |
-| 🎯 | **Uji Contoh Poster** | Satu klik untuk mereproduksi contoh "A" pada poster |
+| 📱 | **Simulasi pengirim → jaringan → penerima** | Pesan mengalir lewat jaringan dengan animasi paket sandi |
+| 🕵️ | **Sudut pandang penyadap** | Di jaringan, yang terlihat hanya angka acak |
+| 🛠️ | **Simulasi penyabot** | Ubah 1 digit sandi, lalu lihat hasil dekripsi di HP penerima menjadi rusak |
+| 🔓 | **Dekripsi dengan kunci privat** | Buka pesan dengan kunci `d` saat kamu siap |
+| 📊 | **Rincian per karakter** | Terminal log mencatat perhitungan `m → c → m` untuk setiap huruf |
+| 🧭 | **Ringkasan visual 4 tahap** | Pesan asli → ASCII → sandi → kembali utuh, dengan analogi kotak surat |
+| ▶️ | **Demo otomatis** | *Uji Contoh Poster*, *Uji Simulasi Hack*, dan tombol *Presentasi* |
+| 🧮 | **Lab Aritmetika Modular** | Pangkat modular, Extended Euclidean, dan Saringan Eratosthenes |
+| 🛡️ | **Keamanan & Metrik** | Uji 95 karakter ASCII, serangan pemfaktoran `n`, dan analisis pola sandi |
+| 💾 | **Alat Manual & Ekspor** | Teks ↔ sandi, unduh `.txt` dan `.json`, salin tautan, cetak atau simpan PDF |
+| ↺ | **Tombol Reset** | Mengulang simulasi dari awal |
+
+---
+
+## 🧭 Panduan untuk Pemula
+
+Tekan tombol **? Panduan** di bilah navigasi untuk membuka panduan cepat. Setiap kartunya punya tombol **Coba Sekarang** yang langsung membawa ke bagian terkait.
+
+### Legenda parameter
+
+| Simbol | Arti sehari-hari |
+|:--:|---|
+| `p`, `q` | Dua bilangan prima rahasia |
+| `n` | Hasil kali `p × q` |
+| `φ(n)` | Batas hitung pengacak |
+| `e` | Gembok publik, boleh diketahui siapa saja |
+| `d` | Kunci emas rahasia, hanya milik penerima |
+
+### Kamus istilah
+
+| Istilah | Penjelasan |
+|---|---|
+| **Plaintext** | Pesan asli yang masih terbaca sebelum dikunci |
+| **Kode ASCII** | Standar yang mengubah huruf menjadi angka, misalnya "A" = 65 |
+| **Ciphertext** | Sandi teracak hasil perhitungan modulo, misalnya 2790 |
+| **Aritmetika modular** | Hitungan melingkar seperti jarum jam (sisa pembagian) |
 
 ---
 
@@ -159,10 +191,12 @@ Apa yang terjadi kalau sandi diubah di tengah jalan? Fitur ini menjawabnya.
 
 **Cara mencoba:**
 
-1. Centang **"Aktifkan penyabot"** di kartu *Jaringan dan penyadap*.
-2. Kirim pesan. Paket akan **ditahan** di jaringan.
-3. Ubah angka sandi sendiri, atau klik **"Ubah 1 digit otomatis"**.
-4. Klik **"Teruskan ke penerima"**.
+1. Ketik pesan di HP **Pengirim**, lalu tekan **"Enkripsi & Kirim"**.
+2. Di jaringan, ubah angka sandi langsung pada badge, atau klik **"Simulasi Hack / Ubah 1 Digit"**.
+3. Di HP **Penerima**, tekan **"Dekripsi dengan Kunci Privat (d)"**.
+4. Klik **"Pulihkan Sandi Asli"** untuk mengembalikan sandi.
+
+Ingin otomatis? Tekan **"⚡ Uji Simulasi Hack"**.
 
 **Hasilnya** (contoh pesan "A"):
 
@@ -171,7 +205,7 @@ Apa yang terjadi kalau sandi diubah di tengah jalan? Fitur ini menjawabnya.
 | ✅ Normal | `2790` | 2790²⁷⁵³ mod 3233 | **65 → "A"** |
 | ❌ Diubah 1 digit | `2791` | 2791²⁷⁵³ mod 3233 | **768 → pesan rusak** |
 
-Berubah satu digit saja sudah membuat hasil dekripsi sama sekali berbeda dari pesan asli, dan gelembung pesan di HP penerima berubah **merah** dengan tulisan *"Pesan RUSAK"*.
+Berubah satu digit saja sudah membuat hasil dekripsi berbeda dari pesan asli, dan HP penerima menampilkan **"Peringatan: Data Dimanipulasi"**. Peringatan ini muncul karena simulasi menyimpan sandi asli sebagai pembanding.
 
 > 💡 **Pelajaran penting:** RSA murni menjaga **kerahasiaan** pesan (penyadap tidak bisa membacanya), tetapi **tidak menjamin keutuhan** pesan. Penerima tidak otomatis tahu bahwa sandi telah diubah. Karena itu sistem nyata menambahkan **tanda tangan digital** atau **MAC** untuk mendeteksi manipulasi.
 
@@ -239,3 +273,4 @@ Program Studi Sistem Informasi — Universitas Jambi
 *Dibuat untuk mata kuliah Matematika Diskrit* 🎓
 
 </div>
+````
