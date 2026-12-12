@@ -1,6 +1,3 @@
-Salin semua isi kotak ini, lalu di GitHub buka README.md, klik ikon pensil, hapus isi lama, tempel, dan **Commit changes**.
-
-````markdown
 <div align="center">
 
 # 🔐 Simulasi Enkripsi Pesan Instan
