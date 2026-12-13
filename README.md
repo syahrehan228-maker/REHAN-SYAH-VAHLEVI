@@ -29,7 +29,7 @@
 
 ## 📑 Daftar Isi
 
-[Tentang Proyek](#-tentang-proyek) · [Fitur](#-fitur-unggulan) · [Panduan Pemula](#-panduan-untuk-pemula) · [Cara Kerja](#-cara-kerja) · [Konsep Matematika](#-konsep-matematika) · [Contoh Perhitungan](#-contoh-perhitungan) · [Simulasi Penyabot](#-simulasi-penyabot) · [Menjalankan](#-menjalankan-proyek) · [Struktur](#-struktur-repositori) · [Catatan](#-catatan-penting) · [Penulis](#-penulis)
+[Tentang Proyek](#-tentang-proyek) · [Fitur](#-fitur-unggulan) · [Panduan Pemula](#-panduan-untuk-pemula) · [Cara Kerja](#-cara-kerja) · [Konsep Matematika](#-konsep-matematika) · [Contoh Perhitungan](#-contoh-perhitungan) · [Simulasi Penyadap / Hack](#-simulasi-penyadap--hack) · [Menjalankan](#-menjalankan-proyek) · [Struktur](#-struktur-repositori) · [Catatan](#-catatan-penting) · [Penulis](#-penulis)
 
 ---
 
@@ -39,7 +39,7 @@ Setiap hari miliaran pesan instan dikirim lewat jaringan yang bisa disadap. Keam
 
 > **Mengalikan dua bilangan prima itu mudah, tetapi memecah hasilnya kembali menjadi dua bilangan prima itu sangat sulit.**
 
-Proyek ini adalah **simulasi interaktif** yang membuat ide tersebut bisa dilihat dan dicoba. Kamu mengetik pesan, lalu menyaksikan pesan itu diacak menjadi sandi di jaringan, dan akhirnya dibuka kembali oleh penerima menggunakan kunci privat. Kamu juga bisa berperan sebagai penyabot yang mengubah sandi di tengah jalan. Tersedia legenda parameter, kamus istilah, dan panduan fitur agar pengunjung awam mudah mengikutinya.
+Proyek ini adalah **simulasi interaktif** yang membuat ide tersebut bisa dilihat dan dicoba. Kamu mengetik pesan, lalu menyaksikan pesan itu diacak menjadi sandi di jaringan, dan akhirnya dibuka kembali oleh penerima menggunakan kunci privat. Kamu juga bisa berperan sebagai penyadap yang mengubah sandi di tengah jalan. Tersedia legenda parameter, kamus istilah, dan panduan fitur agar pengunjung awam mudah mengikutinya.
 
 Proyek ini dibuat sebagai **poster akademik mata kuliah Matematika Diskrit** dengan topik **Teknik Bilangan**.
 
@@ -60,7 +60,7 @@ Proyek ini dibuat sebagai **poster akademik mata kuliah Matematika Diskrit** den
 | ⚙️ | **Kunci otomatis** | `n`, `φ(n)`, `e`, dan `d` dihitung seketika |
 | 📱 | **Simulasi pengirim → jaringan → penerima** | Pesan mengalir lewat jaringan dengan animasi paket sandi |
 | 🕵️ | **Sudut pandang penyadap** | Di jaringan, yang terlihat hanya angka acak |
-| 🛠️ | **Simulasi penyabot** | Ubah 1 digit sandi, lalu lihat hasil dekripsi di HP penerima menjadi rusak |
+| 🛠️ | **Simulasi penyadap** | Ubah 1 digit sandi, lalu lihat hasil dekripsi di HP penerima menjadi rusak |
 | 🔓 | **Dekripsi dengan kunci privat** | Buka pesan dengan kunci `d` saat kamu siap |
 | 📊 | **Rincian per karakter** | Terminal log mencatat perhitungan `m → c → m` untuk setiap huruf |
 | 🧭 | **Ringkasan visual 4 tahap** | Pesan asli → ASCII → sandi → kembali utuh, dengan analogi kotak surat |
@@ -182,18 +182,18 @@ Contoh ini sama dengan yang tampil di poster. Coba langsung dengan tombol **Uji 
 
 ---
 
-## 🛠️ Simulasi Penyabot
+<a id="-simulasi-penyadap--hack"></a>
+
+## 🛠️ Simulasi Penyadap / Hack
 
 Apa yang terjadi kalau sandi diubah di tengah jalan? Fitur ini menjawabnya.
 
 **Cara mencoba:**
 
-1. Ketik pesan di HP **Pengirim**, lalu tekan **"Enkripsi & Kirim"**.
-2. Di jaringan, ubah angka sandi langsung pada badge, atau klik **"Simulasi Hack / Ubah 1 Digit"**.
+1. Ketik pesan di HP **Pengirim** (misalnya `"A"`), lalu tekan **"Enkripsi & Kirim"**.
+2. Di kartu tengah (**Perisai Kriptografi & Jaringan Publik**), penyadap hanya melihat angka ciphertext (misalnya `2790`). Ubah angka sandi secara manual langsung pada badge ciphertext, atau klik tombol **"Simulasi Hack / Ubah 1 Digit"**.
 3. Di HP **Penerima**, tekan **"Dekripsi dengan Kunci Privat (d)"**.
-4. Klik **"Pulihkan Sandi Asli"** untuk mengembalikan sandi.
-
-Ingin otomatis? Tekan **"⚡ Uji Simulasi Hack"**.
+4. Klik **"Pulihkan Sandi Asli"** untuk mengembalikan ciphertext ke nilai semula (atau gunakan tombol **"⚡ Uji Simulasi Hack"** di bagian atas untuk menjalankan demo otomatis 4 langkah).
 
 **Hasilnya** (contoh pesan "A"):
 
@@ -202,9 +202,14 @@ Ingin otomatis? Tekan **"⚡ Uji Simulasi Hack"**.
 | ✅ Normal | `2790` | 2790²⁷⁵³ mod 3233 | **65 → "A"** |
 | ❌ Diubah 1 digit | `2791` | 2791²⁷⁵³ mod 3233 | **768 → pesan rusak** |
 
-Berubah satu digit saja sudah membuat hasil dekripsi berbeda dari pesan asli, dan HP penerima menampilkan **"Peringatan: Data Dimanipulasi"**. Peringatan ini muncul karena simulasi menyimpan sandi asli sebagai pembanding.
+Saat sandi diubah 1 digit saja (`2790` menjadi `2791`), hasil dekripsi berubah menjadi `768` (karakter rusak):
 
-> 💡 **Pelajaran penting:** RSA murni menjaga **kerahasiaan** pesan (penyadap tidak bisa membacanya), tetapi **tidak menjamin keutuhan** pesan. Penerima tidak otomatis tahu bahwa sandi telah diubah. Karena itu sistem nyata menambahkan **tanda tangan digital** atau **MAC** untuk mendeteksi manipulasi.
+- Kotak hasil dekripsi di HP penerima menyala **merah** dengan status **"Peringatan: Data Dimanipulasi"**.
+- Kartu tahap ke-4 pada **Ringkasan Visual** otomatis berubah menjadi **"4 · Pesan rusak!"**.
+
+Peringatan ini muncul karena simulasi menyimpan sandi asli sebagai pembanding.
+
+> 💡 **Pelajaran penting:** RSA murni menjaga **kerahasiaan** pesan (penyadap tidak bisa membacanya), tetapi **tidak menjamin keutuhan** pesan. Penerima tidak otomatis tahu bahwa sandi telah diubah. Karena itu sistem nyata menambahkan **tanda tangan digital** atau **MAC** untuk mendeteksi manipulasi. **Padding acak (OAEP)** juga dipakai agar huruf yang sama tidak selalu menghasilkan sandi yang sama, dan sandi yang diubah umumnya ditolak saat dekripsi.
 
 ---
 
@@ -241,6 +246,8 @@ REHAN-SYAH-VAHLEVI/
 
 ---
 
+<a id="-catatan-penting"></a>
+
 ## ⚠️ Catatan Penting
 
 > **Proyek ini untuk edukasi.** Bilangan prima yang dipakai sengaja kecil supaya perhitungannya mudah diikuti. Dengan angka sekecil ini, enkripsi bisa dibobol dalam sekejap, sehingga **tidak aman untuk data nyata**. RSA sungguhan memakai bilangan prima ratusan digit.
@@ -270,4 +277,3 @@ Program Studi Sistem Informasi — Universitas Jambi
 *Dibuat untuk mata kuliah Matematika Diskrit* 🎓
 
 </div>
-````
