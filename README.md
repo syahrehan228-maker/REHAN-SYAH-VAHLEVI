@@ -41,6 +41,8 @@ Setiap hari miliaran pesan instan dikirim lewat jaringan yang bisa disadap. Keam
 
 Proyek ini adalah **simulasi interaktif** yang membuat ide tersebut bisa dilihat dan dicoba. Kamu mengetik pesan, lalu menyaksikan pesan itu diacak menjadi sandi di jaringan, dan akhirnya dibuka kembali oleh penerima menggunakan kunci privat. Kamu juga bisa berperan sebagai penyadap yang mengubah sandi di tengah jalan. Tersedia legenda parameter, kamus istilah, dan panduan fitur agar pengunjung awam mudah mengikutinya.
 
+Aplikasi web ini kini hadir dengan antarmuka bertema **🛡️ CYBER DEFENDER: RSA** yang menyediakan dua mode bermain dan belajar: **🎯 Mode Misi** (5 stage bertingkat) dan **🧪 Mode Bebas** (eksperimen tanpa batas).
+
 Proyek ini dibuat sebagai **poster akademik mata kuliah Matematika Diskrit** dengan topik **Teknik Bilangan**.
 
 ### 🎯 Tujuan
@@ -56,25 +58,35 @@ Proyek ini dibuat sebagai **poster akademik mata kuliah Matematika Diskrit** den
 
 | | Fitur | Penjelasan |
 |:--:|---|---|
-| 🔢 | **Pilih bilangan prima sendiri** | Pakai *Preset pasangan prima*, isi `p` dan `q` di *Kunci kustom*, atau klik dua prima di Saringan Eratosthenes |
+| 🎯 | **Mode Misi (5 Stage) & Mode Bebas** | **Stage 1** *Kurir Poster* (`"A"` → `65` → `2790` → `65`)<br>**Stage 2** *Kata Rahasia*: kirim dan buka kata acak dengan batas waktu<br>**Stage 3** *Serangan Penyadap*: tangkal sabotase otomatis sebelum dekripsi<br>**Stage 4** *Pemburu Kunci*: faktorkan `n = 187` (`e = 7`) untuk membongkar kunci privat `d`<br>**Stage 5** *Bos Terakhir*: pakai pasangan prima sendiri, kirim ≥3 huruf, dan tangkal 2 kali sabotase<br>**Mode Bebas**: eksperimen tanpa XP, skor, nyawa, atau batas waktu |
+| 🏅 | **XP, skor, dan lencana** | Di Mode Misi ada level, skor, combo, nyawa, dan timer. Progresnya bisa dilihat lewat **👤 Profil** |
+| 🔢 | **Pilih bilangan prima sendiri** | Pakai *Preset pasangan prima* di **⚙️ Kunci (p,q)**, isi `p` dan `q` di *Kunci kustom*, atau klik dua prima di Saringan Eratosthenes |
 | ⚙️ | **Kunci otomatis** | `n`, `φ(n)`, `e`, dan `d` dihitung seketika |
-| 📱 | **Simulasi pengirim → jaringan → penerima** | Pesan mengalir lewat jaringan dengan animasi paket sandi |
+| 📱 | **Simulasi pengirim → jaringan → penerima** | Pesan mengalir dari **🛰️ Konsol Pengirim**, melewati **📡 Zona Radar & Penyadap**, ke **🏦 Brankas Penerima** dengan animasi paket sandi |
 | 🕵️ | **Sudut pandang penyadap** | Di jaringan, yang terlihat hanya angka acak |
-| 🛠️ | **Simulasi penyadap** | Ubah 1 digit sandi, lalu lihat hasil dekripsi di HP penerima menjadi rusak |
-| 🔓 | **Dekripsi dengan kunci privat** | Buka pesan dengan kunci `d` saat kamu siap |
-| 📊 | **Rincian per karakter** | Terminal log mencatat perhitungan `m → c → m` untuk setiap huruf |
+| 🛠️ | **Simulasi penyadap** | Tekan **😈 SIMULASI HACK** untuk mengubah 1 digit sandi, lalu pulihkan dengan **🛡️ TANGKAL & PULIHKAN** |
+| 🔓 | **Dekripsi dengan kunci privat** | Tekan **🔓 DEKRIPSI** untuk membuka pesan dengan kunci `d` |
+| 📊 | **Rincian per karakter** | Tab **💻 LOG TERMINAL** mencatat perhitungan `m → c → m` untuk setiap huruf |
 | 🧭 | **Ringkasan visual 4 tahap** | Pesan asli → ASCII → sandi → kembali utuh, dengan analogi kotak surat |
-| ▶️ | **Demo otomatis** | *Uji Contoh Poster*, *Uji Simulasi Hack*, dan tombol *Presentasi* |
-| 🧮 | **Lab Aritmetika Modular** | Pangkat modular, Extended Euclidean, dan Saringan Eratosthenes |
-| 🛡️ | **Keamanan & Metrik** | Uji 95 karakter ASCII, serangan pemfaktoran `n`, dan analisis pola sandi |
-| 💾 | **Alat Manual & Ekspor** | Teks ↔ sandi, unduh `.txt` dan `.json`, salin tautan, cetak atau simpan PDF |
-| ↺ | **Tombol Reset** | Mengulang simulasi dari awal |
+| ▶️ | **Demo otomatis** | **▶ Uji Contoh Poster (“A”)**, **⚡ Uji Simulasi Hack**, dan **▶ Presentasi** |
+| 🧮 | **Lab Aritmetika Modular** | Tab **🧪 LAB RUMUS**: pangkat modular, Extended Euclidean, dan Saringan Eratosthenes |
+| 🛡️ | **Keamanan & Metrik** | Tab **🛡️ UJI KEAMANAN**: uji 95 karakter ASCII, serangan pemfaktoran `n`, dan analisis pola sandi |
+| 💾 | **Alat Manual & Ekspor** | Tab **🧰 ALAT & EKSPOR**: teks ↔ sandi, unduh `.txt` dan `.json`, salin tautan, cetak atau simpan PDF |
+| 🔊 | **Efek suara** | Bisa dinyalakan atau dimatikan lewat tombol **🔊 SFX** |
+| ↺ | **Tombol Reset** | Di Mode Bebas mengulang simulasi dari awal, di Mode Misi mengulang stage yang sedang dimainkan |
 
 ---
 
 ## 🧭 Panduan untuk Pemula
 
-Tekan tombol **? Panduan** di bilah navigasi untuk membuka panduan cepat. Setiap kartunya punya tombol **Coba Sekarang** yang langsung membawa ke bagian terkait.
+Tekan tombol **? Panduan** di bar atas untuk membuka panduan cepat. Setiap kartunya punya tombol **Coba Sekarang** yang langsung membawa ke bagian terkait.
+
+### Navigasi
+
+| Bagian | Isi |
+|---|---|
+| **Tab utama** | **🎮 ARENA MISI** · **🧪 LAB RUMUS** · **🛡️ UJI KEAMANAN** · **🧰 ALAT & EKSPOR** · **💻 LOG TERMINAL** |
+| **Tombol bar atas** | **🎯 Mode Misi / 🧪 Mode Bebas** · **⚙️ Kunci (p,q)** · **👤 Profil** · **? Panduan** · **🔊 SFX** |
 
 ### Legenda parameter
 
@@ -190,10 +202,12 @@ Apa yang terjadi kalau sandi diubah di tengah jalan? Fitur ini menjawabnya.
 
 **Cara mencoba:**
 
-1. Ketik pesan di HP **Pengirim** (misalnya `"A"`), lalu tekan **"Enkripsi & Kirim"**.
-2. Di kartu tengah (**Perisai Kriptografi & Jaringan Publik**), penyadap hanya melihat angka ciphertext (misalnya `2790`). Ubah angka sandi secara manual langsung pada badge ciphertext, atau klik tombol **"Simulasi Hack / Ubah 1 Digit"**.
-3. Di HP **Penerima**, tekan **"Dekripsi dengan Kunci Privat (d)"**.
-4. Klik **"Pulihkan Sandi Asli"** untuk mengembalikan ciphertext ke nilai semula (atau gunakan tombol **"⚡ Uji Simulasi Hack"** di bagian atas untuk menjalankan demo otomatis 4 langkah).
+1. Ketik pesan di **🛰️ Konsol Pengirim** (misalnya `"A"`), lalu tekan **⚡ ENKRIPSI & LUNCURKAN**.
+2. Di panel tengah (**📡 Zona Radar & Penyadap**), penyadap hanya melihat angka ciphertext (misalnya `2790`). Ubah angka sandi langsung pada badge ciphertext, atau klik tombol **😈 SIMULASI HACK**.
+3. Di **🏦 Brankas Penerima**, tekan **🔓 DEKRIPSI** untuk melihat peringatan **Data Dimanipulasi** dan status **🚨 Data Rusak!**.
+4. Klik **🛡️ TANGKAL & PULIHKAN** untuk mengembalikan ciphertext ke nilai asli (atau gunakan tombol **⚡ Uji Simulasi Hack** untuk menjalankan demo otomatis 4 langkah).
+
+> 🧪 Untuk bereksperimen dengan bebas, pilih **Mode Bebas**. Di **Mode Misi**, mendekripsi sandi yang sudah disabotase mengurangi 1 nyawa.
 
 **Hasilnya** (contoh pesan "A"):
 
@@ -204,7 +218,7 @@ Apa yang terjadi kalau sandi diubah di tengah jalan? Fitur ini menjawabnya.
 
 Saat sandi diubah 1 digit saja (`2790` menjadi `2791`), hasil dekripsi berubah menjadi `768` (karakter rusak):
 
-- Kotak hasil dekripsi di HP penerima menyala **merah** dengan status **"Peringatan: Data Dimanipulasi"**.
+- Kotak hasil dekripsi di **🏦 Brankas Penerima** menyala **merah** dengan status **"Peringatan: Data Dimanipulasi"**.
 - Kartu tahap ke-4 pada **Ringkasan Visual** otomatis berubah menjadi **"4 · Pesan rusak!"**.
 
 Peringatan ini muncul karena simulasi menyimpan sandi asli sebagai pembanding.
