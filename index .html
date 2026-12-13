@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Mission: RSA — Rehan Syah Vahlevi</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090E1A'/%3E%3Cpath d='M32 10 L50 18 V33 C50 45 42 52 32 57 C22 52 14 45 14 33 V18 Z' fill='%2338BDF8' fill-opacity='.25' stroke='%2338BDF8' stroke-width='3'/%3E%3Crect x='25' y='29' width='14' height='12' rx='3' fill='%23F5B82E'/%3E%3Cpath d='M28 29 v-4 a4 4 0 0 1 8 0 v4' fill='none' stroke='%23E6EDF7' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="description" content="Simulasi interaktif enkripsi RSA: aritmetika modular dan bilangan prima pada sistem enkripsi pesan instan berbasis web.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090E1A;--gl:rgba(19,28,46,.82);--ln:#26334D;--tx:#E6EDF7;--mu:#8D9BB5;--cy:#38BDF8;--vi:#A78BFA;--in:#818CF8;--am:#F5B82E;--mi:#34D399;--em:#10B981;--rd:#FB7185;--ease:cubic-bezier(.22,1,.36,1);--sans:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--mono:"JetBrains Mono",Consolas,"SF Mono","DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;font-variant-numeric:tabular-nums;min-height:100vh;color:var(--tx);font-family:var(--sans);line-height:1.5;overflow-x:hidden;background-color:var(--bg);
+background-image:linear-gradient(rgba(56,189,248,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.055) 1px,transparent 1px);background-size:44px 44px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(600px 360px at 10% 0,rgba(129,140,248,.16),transparent 70%),radial-gradient(520px 360px at 95% 45%,rgba(16,185,129,.11),transparent 70%),radial-gradient(520px 320px at 40% 100%,rgba(56,189,248,.1),transparent 70%)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 16px 38px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pills{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.pill{font:600 12.5px var(--mono);letter-spacing:.12em;padding:7px 16px;border-radius:99px;border:1.5px solid var(--cy);color:var(--cy);background:rgba(56,189,248,.08)}
+.pill.v{border-color:var(--vi);color:var(--vi);background:rgba(167,139,250,.08)}
+h1{margin:18px 0 14px;font-size:clamp(24px,4.4vw,46px);line-height:1.12;font-weight:800;letter-spacing:-.025em}
+.g1{background:linear-gradient(90deg,var(--cy),var(--in));-webkit-background-clip:text;background-clip:text;color:transparent}
+.g2{background:linear-gradient(90deg,var(--vi),var(--mi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:var(--gl);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22);border:1px solid var(--ln);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px}
+.idb{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:12px 18px;font-size:15px;color:var(--mu)}
+.idb b{color:var(--tx)}.idb .nm{font-size:18px;font-weight:700;color:var(--tx)}
+.params{margin-top:14px;padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.params h2{margin:0 0 8px;font-size:13px;color:var(--mu);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.kv{font:700 15px var(--mono);padding:4px 10px;border-radius:9px;border:1px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
+.kv i{font-style:normal;font-weight:500;opacity:.7;margin-right:6px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0 4px}
+.sel{display:grid;gap:4px;flex:1 1 260px;max-width:420px}
+.sel label,.lbl{font-size:13px;font-weight:600;color:var(--mu)}
+select{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--ln);background:#0e1730;color-scheme:dark;width:100%}
+.hint{margin:10px 0 0;color:var(--mu);font-size:14px}.hint b{color:var(--tx)}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid transparent;font-weight:700;cursor:pointer;transition:all .35s var(--ease);display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn:hover:not([disabled]){transform:translateY(-2px)}.btn:active:not([disabled]){transform:scale(.97)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn.cy{background:var(--cy);color:#04141f}.btn.cy:hover:not([disabled]){box-shadow:0 0 0 3px rgba(56,189,248,.22),0 8px 30px rgba(56,189,248,.55)}
+.btn.gn{background:var(--mi);color:#03170f}.btn.gn:hover:not([disabled]){box-shadow:0 0 0 3px rgba(52,211,153,.22),0 8px 30px rgba(16,185,129,.55)}
+.btn.rd{background:rgba(245,184,46,.1);border-color:var(--am);color:var(--am)}.btn.rd:hover:not([disabled]){box-shadow:0 8px 26px rgba(245,184,46,.4);background:rgba(245,184,46,.18)}
+.btn.gh{background:rgba(255,255,255,.05);border-color:var(--ln)}.btn.gh:hover:not([disabled]){background:rgba(255,255,255,.1)}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13px;border-radius:10px}
+/* stage */
+.stage{position:relative;display:grid;grid-template-columns:1fr;gap:30px;margin-top:22px;justify-items:center}
+@media(min-width:900px){.stage{grid-template-columns:minmax(0,260px) minmax(0,1fr) minmax(0,260px);gap:24px;align-items:center}}
+.pipe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pipe path{fill:none;stroke-width:2.5;stroke-dasharray:3 9;stroke-linecap:round;opacity:.65;animation:dash 1.1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.spot{position:relative;overflow:hidden;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);will-change:transform}
+.spot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s var(--ease);background:radial-gradient(240px circle at var(--mx,50%) var(--my,0),color-mix(in srgb,var(--c,#38BDF8) 20%,transparent),transparent 65%)}
+.spot:hover::before{opacity:1}.spot>*{position:relative;z-index:1}
+.ph{--c:var(--cy);width:100%;max-width:320px;border-radius:36px;border:2px solid var(--c);padding:36px 18px 20px;display:flex;flex-direction:column;gap:13px;z-index:2;background:linear-gradient(180deg,#0a1122,#0d1628);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(255,255,255,.05),0 0 0 6px color-mix(in srgb,var(--c) 10%,transparent),0 24px 60px -26px var(--c)}
+.ph.r{--c:var(--em)}
+.nt{position:absolute!important;top:11px;left:50%;transform:translateX(-50%);width:76px;height:9px;border-radius:9px;background:#1b2740}
+.sb{display:flex;justify-content:space-between;align-items:center;font:700 13px var(--mono);letter-spacing:.14em;color:var(--c)}
+.st{display:flex;align-items:center;gap:7px}.st b{font-weight:700}.sg{display:flex;align-items:flex-end;gap:2px;height:11px}.sg u{width:3px;background:var(--c);border-radius:1px;text-decoration:none}.sg u:nth-child(1){height:4px}.sg u:nth-child(2){height:6px}.sg u:nth-child(3){height:8px}.sg u:nth-child(4){height:11px}
+.bt{width:20px;height:10px;border:1.5px solid var(--c);border-radius:3px;position:relative;padding:1px}.bt::before{content:"";display:block;width:75%;height:100%;background:var(--c);border-radius:1px}.bt::after{content:"";position:absolute;right:-4px;top:2px;width:2px;height:4px;background:var(--c);border-radius:0 1px 1px 0}
+.e2e{font:700 10px var(--mono);letter-spacing:.06em;color:#04141f;background:var(--c);padding:1px 7px;border-radius:99px;animation:lk 2.4s ease-in-out infinite}@keyframes lk{50%{box-shadow:0 0 12px var(--c)}}
+.txt{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--cy) 55%,transparent);background:#0a1020;font:700 22px var(--mono);color:var(--cy)}
+.err{min-height:18px;font-size:13px;color:var(--rd)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;align-content:flex-start}
+.empty{margin:0;color:var(--mu);font-size:14px;align-self:center}
+.ac{display:inline-flex;flex-direction:column;align-items:center;min-width:56px;padding:8px 12px;border-radius:14px;background:linear-gradient(180deg,#38BDF8,#1d9fe0);color:#04141f;font-family:var(--mono)}
+.ac b{font-size:24px;line-height:1.1}.ac span{font-size:12px;font-weight:700;opacity:.8}
+.pk{font:13px var(--mono);color:var(--cy);padding:8px 12px;border-radius:99px;border:1px solid var(--cy);background:rgba(56,189,248,.08);overflow-wrap:anywhere}
+.pk.g{color:var(--mi);border-color:var(--em);background:rgba(16,185,129,.08)}
+.out{min-height:92px;padding:14px;border-radius:16px;background:#0a1020;border:1px solid var(--em);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.big{font:700 30px var(--mono);color:var(--mi);overflow-wrap:anywhere;min-height:40px}
+.out.ph0 .big{font:500 15px var(--sans);color:#4b5c78}.out.bad{border-color:var(--rd)}.out.bad .big{color:var(--rd)}
+.out .sm{font:13px var(--mono);color:var(--mu);overflow-wrap:anywhere}
+.status{display:flex;gap:10px;padding:12px;border-radius:14px;border:1px solid var(--ln);background:rgba(255,255,255,.04);font-size:14px;color:var(--mu);transition:all .4s var(--ease)}
+.status b{display:block;font-size:15px}.ic{font-size:20px;line-height:1.2}
+.status.ok{border-color:var(--em);background:rgba(16,185,129,.13);color:#c4f3e0}.status.ok b{color:var(--mi)}
+.status.bad{border-color:var(--rd);background:rgba(251,113,133,.13);color:#ffd5dc}.status.bad b{color:var(--rd)}
+/* core */
+.core{width:100%;padding:18px;display:flex;flex-direction:column;gap:12px;align-items:stretch;z-index:2;--c:#38BDF8}
+.shield{position:relative;width:min(250px,70vw);margin:0 auto}.shield svg{width:100%;height:auto;display:block;overflow:visible}
+.ring{transform-origin:120px 120px;animation:rot 60s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.beat{transform-origin:120px 120px;animation:bt 3.2s ease-in-out infinite}@keyframes bt{50%{transform:scale(1.045)}}
+.beat.zap{animation:zap .6s var(--ease) 1}@keyframes zap{40%{transform:scale(1.14);filter:drop-shadow(0 0 14px #38BDF8)}}
+#key{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 6px rgba(245,184,46,.55))}#key.spin{animation:ks 1s var(--ease) 1}@keyframes ks{to{transform:rotate(360deg)}}
+.fm{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.fm span{font:600 14px var(--mono);padding:5px 12px;border-radius:99px;border:1px solid var(--in);color:var(--vi);background:rgba(129,140,248,.1)}
+.track{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mu);padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--ln);transition:all .4s var(--ease)}
+.track i{width:9px;height:9px;border-radius:50%;background:var(--mu);flex:none}
+.track.on{color:#ffe7ad;border-color:rgba(245,184,46,.5);background:rgba(245,184,46,.08)}.track.on i{background:var(--am);box-shadow:0 0 10px var(--am)}
+.cc{height:44px;padding:0 12px;border-radius:99px;text-align:center;background:rgba(167,139,250,.12);border:1.5px solid var(--vi);color:#e5dcff;font:700 18px var(--mono);transition:all .3s var(--ease)}
+.cc.chg{background:rgba(245,184,46,.15);border-color:var(--am);color:#ffe19a}.cc.bad{border-color:var(--rd);background:rgba(251,113,133,.25)}
+.note{margin:0;font-size:12.5px;color:var(--mu)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.acts .btn{flex:1 1 150px}
+/* packet */
+.pkt,.tr{position:absolute;top:0;left:0;display:none;pointer-events:none;z-index:9}
+.pkt{padding:7px 14px;border-radius:99px;font:700 16px var(--mono);color:#04141f;background:var(--pc,#38BDF8);box-shadow:0 0 0 4px color-mix(in srgb,var(--pc,#38BDF8) 30%,transparent),0 0 28px var(--pc,#38BDF8);white-space:nowrap}
+.tr{width:9px;height:9px;border-radius:50%;background:var(--pc,#38BDF8)}
+/* terminal */
+.term{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid var(--ln);background:rgba(6,10,19,.92)}
+.th{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--ln);background:rgba(255,255,255,.04)}
+.th i{width:11px;height:11px;border-radius:50%}.th i:nth-child(1){background:#FF5F57}.th i:nth-child(2){background:#FEBC2E}.th i:nth-child(3){background:#28C840}
+.th span{margin-left:6px;font:13px var(--mono);color:var(--mu);flex:1;min-width:0}
+.tb{font:13.5px/1.65 var(--mono);padding:14px 16px;height:300px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.tb .mu{color:#6f7f97}.tb .cy{color:var(--cy)}.tb .gn{color:var(--mi)}.tb .am{color:var(--am)}.tb .rd{color:var(--rd)}.tb .vi{color:var(--vi)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.pop{animation:pop .5s var(--ease) both;animation-delay:calc(var(--i,0)*60ms)}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.85)}}
+.calc{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;white-space:nowrap;padding:7px 14px;border-radius:99px;font:700 14px var(--mono);background:rgba(9,14,26,.94);border:1px solid var(--vi);color:var(--vi);transition:opacity .25s var(--ease),transform .25s var(--ease);z-index:3}
+.calc.on{opacity:1;transform:translate(-50%,-50%) scale(1)}.calc.s0{color:var(--cy);border-color:var(--cy)}.calc.s2{color:var(--am);border-color:var(--am);box-shadow:0 0 22px rgba(245,184,46,.5)}
+.sw{position:absolute;inset:14%;border-radius:50%;border:3px solid var(--am);opacity:0;pointer-events:none;box-shadow:0 0 24px var(--am)}.sw::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--rd)}
+.shk .sw{animation:sw .9s var(--ease)}@keyframes sw{0%{opacity:.95;transform:scale(.4)}100%{opacity:0;transform:scale(1.9)}}
+.shk svg{animation:gj .5s steps(6) 1}@keyframes gj{20%{transform:translate(4px,-2px);filter:hue-rotate(40deg)}40%{transform:translate(-4px,2px)}60%{transform:translate(3px,1px);filter:hue-rotate(-40deg)}80%{transform:translate(-2px,-1px)}}
+.pipe.alert path{stroke:var(--rd);stroke-dasharray:10 9;animation-duration:.45s}
+.shake{animation:shk .6s cubic-bezier(.36,.07,.19,.97) both}@keyframes shk{10%,90%{transform:translate3d(-2px,0,0)}20%,80%{transform:translate3d(5px,0,0) rotate(.4deg)}30%,50%,70%{transform:translate3d(-8px,0,0) rotate(-.6deg)}40%,60%{transform:translate3d(8px,0,0) rotate(.6deg)}}
+.out.bad .big{animation:gl .7s steps(7) 1}@keyframes gl{0%,100%{text-shadow:none}15%{text-shadow:3px 0 var(--cy),-3px 0 var(--rd);transform:translateX(-3px)}35%{text-shadow:-3px 0 var(--cy),3px 0 var(--rd);transform:translateX(3px)}55%{text-shadow:2px 0 var(--vi);transform:translateX(-2px)}75%{text-shadow:-2px 0 var(--rd)}}
+.tb div{padding:1px 6px;border-radius:4px}.tb div:hover{background:rgba(255,255,255,.05)}.tb div.act{background:linear-gradient(90deg,rgba(56,189,248,.16),transparent);box-shadow:inset 2px 0 0 var(--cy)}
+.tb div.act::after{content:"▍";margin-left:2px;color:var(--cy);animation:bk 1s steps(2) infinite}@keyframes bk{50%{opacity:0}}
+.tb .f{color:var(--vi)}.tb .ix,.tb .ar{color:#6f7f97}.tb .r{color:var(--am);font-weight:700}.tb .s{color:#7dd3fc}
+.btn.ok{border-color:var(--mi);color:var(--mi)}.ck{width:16px;height:16px;margin-right:6px;fill:none;stroke:var(--mi);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;animation:ckd .45s var(--ease) forwards}@keyframes ckd{to{stroke-dashoffset:0}}
+footer{margin-top:20px;text-align:center;font-size:13px;color:var(--mu)}footer b{color:var(--tx)}
+@media(max-width:520px){.wrap{padding:16px 12px 30px}.tb{font-size:12.5px;height:270px}.pill{font-size:11px;letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== v2 ===== */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{--sans:"Plus Jakarta Sans",Inter,"Segoe UI",system-ui,sans-serif}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body::before{inset:-10%;animation:au 28s ease-in-out infinite alternate}@keyframes au{to{transform:translate3d(-3%,2%,0) scale(1.08) rotate(1.5deg)}}
+.g1,.g2{background-size:220% 100%;animation:gs 9s ease-in-out infinite alternate}@keyframes gs{to{background-position:100% 0}}
+.nb{position:relative}.nb::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 60%,#38BDF8 78%,#A78BFA 90%,#34D399 97%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 7s linear infinite}@keyframes spin{to{--ang:360deg}}
+.nav{position:sticky;top:10px;z-index:50;display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:7px 8px;margin-bottom:16px;border-radius:99px;background:rgba(12,18,32,.74);border:1px solid var(--ln);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav a{color:var(--mu);text-decoration:none;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;transition:all .3s var(--ease)}.nav a:hover,.nav a.on{color:var(--tx);background:rgba(56,189,248,.15)}.nav .sp{flex:1}
+#prog{position:fixed;left:0;top:0;height:3px;width:0;z-index:99;background:linear-gradient(90deg,#38BDF8,#A78BFA,#34D399);box-shadow:0 0 12px #38BDF8}
+#toast,#cap{position:fixed;left:50%;transform:translate(-50%,24px);opacity:0;z-index:98;pointer-events:none;transition:all .45s var(--ease);background:rgba(9,14,26,.95)}
+#toast{bottom:22px;padding:10px 18px;border-radius:99px;border:1px solid var(--mi);color:var(--mi);font:600 13px var(--sans)}
+#cap{bottom:76px;width:min(700px,92vw);padding:14px 18px;border-radius:16px;border:1px solid var(--cy);box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 30px rgba(56,189,248,.3);font-size:15px}#cap b{color:var(--cy);font-family:var(--mono)}
+#toast.on,#cap.on{opacity:1;transform:translate(-50%,0)}
+.sec{margin-top:34px}.sec,#stage,#term{scroll-margin-top:76px}.sec>h2{font-size:clamp(21px,3vw,28px);margin:0 0 4px;letter-spacing:-.02em}.sec>p{margin:0 0 16px;color:var(--mu)}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px}
+.lc{padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}.lc h3{margin:0;font-size:16px}
+.fld{display:flex;gap:8px;flex-wrap:wrap}.fld label{flex:1 1 80px;display:grid;gap:3px;font-size:12px;color:var(--mu);font-weight:600}
+.fld input,.ta{min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--ln);background:#0a1020;font:600 14px var(--mono);width:100%}.ta{padding:8px 10px;min-height:70px;resize:vertical}
+.res{font:13px/1.6 var(--mono);color:var(--mu);overflow:auto;max-height:240px}.res table{border-collapse:collapse;width:100%}.res td,.res th{padding:3px 8px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}.res th{color:var(--cy)}
+.res .k{color:var(--mi);font-weight:700}.res .h{color:var(--am);font-weight:700}.res .bad,.res.bad{color:var(--rd)}
+.sv{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.sv button{aspect-ratio:1;padding:0;border-radius:8px;border:1px solid transparent;background:rgba(255,255,255,.03);color:#4b5c78;font:600 11.5px var(--mono)}
+.sv button.p{color:var(--cy);border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.1);cursor:pointer;transition:all .25s var(--ease)}.sv button.p:hover{transform:scale(1.14);box-shadow:0 0 14px rgba(56,189,248,.6)}
+.sv button.x{color:#7f2f3d;text-decoration:line-through}.sv button.a{background:var(--cy);color:#04141f;box-shadow:0 0 16px var(--cy)}.sv button.b{background:var(--vi);color:#120a2e;box-shadow:0 0 16px var(--vi)}
+.rings{display:flex;justify-content:space-around;gap:10px}.rg2{text-align:center;font-size:12px;color:var(--mu)}.rg2 svg{width:84px;height:84px;transform:rotate(-90deg)}.rg2 circle{fill:none;stroke-width:7;stroke-linecap:round}
+.rg2 .t{stroke:var(--ln)}.rg2 .v{stroke:var(--c);stroke-dasharray:226;stroke-dashoffset:226;transition:stroke-dashoffset 1.2s var(--ease)}.rg2 b{display:block;font:700 14px var(--mono);color:var(--c)}
+@media print{body{background:#fff!important;color:#000}#bg,.nav,#prog,#cap,#toast,.btn{display:none!important}.glass,.term{background:#fff!important;color:#000;box-shadow:none;backdrop-filter:none}.nb::after{display:none}}
+
+/* ===== v3 ===== */
+.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav .btn{flex:none;white-space:nowrap}
+.why{margin:-4px 0 0;font-size:13px;line-height:1.5;color:var(--mu)}
+.sum{margin-top:26px;padding:18px}.sum h2{margin:0 0 2px;font-size:clamp(18px,2.6vw,24px);letter-spacing:-.02em}.sum>p{margin:0 0 14px;color:var(--mu)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:10px}
+.flow>div{--c:var(--cy);text-align:center;padding:12px 8px;border-radius:16px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 9%,#0a1020);transition:all .4s var(--ease)}
+.flow .s3{--c:var(--vi)}.flow .s4{--c:var(--mi)}.flow .s4.bad{--c:var(--rd)}
+.flow small{display:block;color:var(--mu);font-size:12px;font-weight:600}.flow b{display:block;font:700 clamp(20px,3.2vw,30px)/1.2 var(--mono);color:var(--c);overflow-wrap:anywhere;margin:4px 0}.flow span{font-size:12.5px;color:var(--mu)}
+.flow i{align-self:center;font-style:normal;font-size:22px;color:var(--vi);animation:ng 1.6s ease-in-out infinite}@keyframes ng{50%{transform:translateX(5px)}}.flow .pv b{opacity:.55}
+.box3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:14px}
+.box3>div{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--ln);font-size:13.5px;color:var(--mu)}
+.box3 svg{flex:none;width:34px;height:34px;color:var(--c);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.box3 b{color:var(--tx)}
+@media(max-width:700px){.flow{grid-template-columns:1fr 1fr}.flow i{display:none}}
+#rpt{display:none}
+@media print{@page{margin:16mm}body{background:#fff!important;background-image:none!important}body::before{display:none}.wrap>*:not(#rpt){display:none!important}
+#rpt{display:block;color:#111;font:12.5px/1.55 var(--sans)}#rpt h1{font-size:20px;margin:0 0 6px}#rpt h2{font-size:14px;margin:16px 0 6px;border-bottom:1px solid #999}
+#rpt table{border-collapse:collapse;width:100%}#rpt th,#rpt td{border:1px solid #999;padding:4px 8px;text-align:left;font-family:var(--mono)}#rpt pre{white-space:pre-wrap;font:11px/1.5 var(--mono);color:#111}}
+
+/* ===== v4: ramah pemula ===== */
+.legend{margin:10px 4px 0;font-size:13px;line-height:1.65;color:var(--mu)}.legend b{color:var(--tx)}
+.gloss{margin-top:18px}.gloss h3{margin:0 0 10px;font-size:16px}
+.gloss ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gloss li{padding:12px;border-radius:14px;font-size:13.5px;color:var(--mu);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent)}
+.gloss strong{display:flex;gap:8px;align-items:center;margin-bottom:6px;color:var(--c)}
+.gloss svg,.gd svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){.gloss ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.gloss ul{grid-template-columns:minmax(0,1fr)}}
+.bar{scroll-margin-top:76px}
+@media(max-width:700px){.nav #guideBtn{order:-1}}
+.gd{width:min(760px,calc(100% - 24px));max-height:88vh;max-height:88dvh;padding:0;border:1px solid var(--ln);border-radius:20px;color:var(--tx);background:rgba(13,21,37,.94);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.22),0 30px 80px rgba(0,0,0,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:auto;overscroll-behavior:contain}
+.gd::backdrop{background:rgba(4,7,14,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.gd[open]{animation:pop .35s var(--ease) both}
+html:has(.gd[open]){overflow:hidden}
+.gd-h{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--ln);background:#0d1525}
+.gd-h h2{margin:0;font-size:clamp(17px,3vw,21px);line-height:1.3}.gd-h .btn{flex:none;width:40px;min-height:40px;padding:0}
+.gd-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
+.gd-c{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 7%,#0a1020)}
+.gd-c h3{display:flex;gap:9px;align-items:center;margin:0;font-size:15px;line-height:1.35;color:var(--c)}
+.gd-c p{margin:0;font-size:13.5px;color:var(--mu)}.gd-c p b{color:var(--tx)}.gd-c .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:600px){.gd-g{grid-template-columns:minmax(0,1fr)}}
+@media print{.gd{display:none!important}}
+/* ===== v5: kontras kolom input ===== */
+.fld input,.ta{color:var(--tx);color-scheme:dark}
+.fld input::placeholder,.ta::placeholder{color:var(--mu);opacity:.65}
+.fld input:focus,.ta:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(56,189,248,.16)}
+
+/* ===== v6: Cyber Cryptography Mission ===== */
+.hud{margin-top:14px;padding:16px;display:grid;gap:12px}
+.hud-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.hud-top h2{margin:0;font:700 12.5px var(--mono);letter-spacing:.12em;color:var(--cy)}
+.rank{font-weight:800;font-size:16px;color:var(--am)}.xpn{font:700 14px var(--mono);color:var(--mu)}
+.xp{height:12px;border-radius:99px;background:#0a1020;border:1px solid var(--ln);overflow:hidden}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--vi),var(--mi));transition:width .7s var(--ease)}
+.quest{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;border:1px solid var(--cy);background:rgba(56,189,248,.08)}
+.quest>div{flex:1 1 240px;min-width:0}.quest b{display:block;font-size:16px}.quest p{margin:2px 0 0;font-size:14px;color:var(--mu)}
+.quest.win{border-color:var(--am);background:rgba(245,184,46,.1)}
+.badges{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.badges li{text-align:center;padding:8px 4px;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.03);font-size:12px;line-height:1.35;color:var(--mu);transition:all .4s var(--ease)}
+.badges li span{display:block;font-size:22px;filter:grayscale(1);opacity:.4}
+.badges li.got{color:var(--tx);border-color:var(--am);background:rgba(245,184,46,.12);box-shadow:0 0 18px rgba(245,184,46,.3)}.badges li.got span{filter:none;opacity:1}
+.hud .btn.sm{justify-self:end}.hud .btn[hidden]{display:none}
+.fold{margin-top:12px;border-radius:14px;border:1px solid var(--ln);background:rgba(19,28,46,.7)}
+.fold>summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:14px;list-style:none;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"▾";color:var(--cy)}.fold[open]>summary::after{content:"▴"}
+.fold-in{padding:0 12px 14px}.fold-in .params{margin-top:0}.fold-in .acts{margin-top:12px;align-items:end}.fold-in .acts .btn{flex:0 1 auto}
+.termbtn{display:flex;width:100%;margin-top:22px}
+.term.shut{height:0;margin:0;border:0;overflow:hidden}.term.shut::after{display:none}
+.zone{font:700 12px var(--mono);letter-spacing:.06em;text-align:center;padding:6px 8px;border-radius:10px;border:1px dashed var(--c,#38BDF8);color:var(--c,#38BDF8);background:color-mix(in srgb,var(--c,#38BDF8) 9%,transparent)}
+.zone small{display:block;font-size:10.5px;opacity:.75;letter-spacing:.16em}
+.radar{position:absolute;inset:7%;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,rgba(56,189,248,.3),transparent 70deg);animation:rot 4s linear infinite}
+.shield{isolation:isolate}.radar{z-index:-1}
+.sig{align-self:center;font:700 12.5px var(--mono);padding:5px 12px;border-radius:99px;border:1px solid var(--ln);color:var(--mu)}
+.sig.on{color:var(--am);border-color:var(--am)}.sig.bad{color:var(--rd);border-color:var(--rd);background:rgba(251,113,133,.14)}
+.core.danger{border-color:var(--rd);box-shadow:0 0 34px rgba(251,113,133,.35)}
+.vault{display:flex;gap:10px;align-items:center;justify-content:center;padding:9px;border-radius:12px;border:1px solid var(--ln);background:#0a1020;font-weight:800;font-size:14px}
+.vault i{font-style:normal;display:inline-block}.vault.open{border-color:var(--mi);color:var(--mi)}.vault.bad{border-color:var(--rd);color:var(--rd)}
+.vault.spin i{animation:ks 1s var(--ease) 1}
+.ac{box-shadow:0 0 16px rgba(56,189,248,.5)}.ac::before{content:"⚡";font-size:11px;line-height:1}
+.btn.glow:not([disabled]){animation:glow 1.5s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(245,184,46,.28),0 0 26px rgba(245,184,46,.75)}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:97}
+@media(max-width:700px){.nav #sndBtn{order:-1}}
+@media(max-width:520px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.radar{display:none}.btn.glow:not([disabled]){box-shadow:0 0 0 4px rgba(245,184,46,.5)}}
+@media print{#confetti{display:none!important}}
+
+/* ===== v7: CYBER CRYPTO GAME SKIN ===== */
+:root{--hp:#FF4D6D}
+body::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+.gtop{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.gt h1{margin:0;font:900 clamp(28px,5.4vw,46px)/1 var(--mono);letter-spacing:.01em;text-transform:uppercase;background:linear-gradient(90deg,var(--cy),var(--vi) 55%,var(--mi));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(56,189,248,.45))}
+.gt p{margin:8px 0 0;max-width:600px;color:var(--mu);font-size:13px}
+.idb{position:relative;margin:0;padding:10px 16px 10px 64px;gap:2px 14px;font-size:13px;max-width:540px;border-color:var(--am);border-radius:4px 20px 4px 20px}
+.idb::before{content:"AGENT\A ID";white-space:pre;position:absolute;left:11px;top:50%;transform:translateY(-50%);width:42px;height:42px;display:grid;place-items:center;text-align:center;font:900 9px/1.15 var(--mono);letter-spacing:.08em;color:#1b1100;background:var(--am);border-radius:8px;box-shadow:0 0 16px rgba(245,184,46,.55)}
+.idb .nm{font-size:16px}
+.hud{border-radius:4px 24px 4px 24px;border-color:var(--cy);box-shadow:0 0 0 1px rgba(56,189,248,.25),0 0 32px rgba(56,189,248,.2),inset 0 1.5px 0 rgba(255,255,255,.22)}
+.hud-top{justify-content:flex-start}.hud-top .xpn{margin-left:auto}
+.lvl{font:900 15px var(--mono);padding:5px 12px;border-radius:8px;background:var(--am);color:#1b1100;box-shadow:0 0 16px rgba(245,184,46,.55)}
+.hp{display:inline-flex;gap:3px}.hp i{font-style:normal;font-size:22px;filter:drop-shadow(0 0 6px var(--hp));transition:all .4s var(--ease)}
+.hp i.lost{filter:grayscale(1);opacity:.28}.hp i.brk{animation:brk .8s}
+@keyframes brk{0%{transform:scale(1)}20%{transform:scale(1.7) rotate(-14deg)}40%{transform:translateX(-6px) rotate(10deg)}60%{transform:translateX(6px) rotate(-10deg)}100%{transform:scale(1)}}
+.xp{height:16px;box-shadow:0 0 18px rgba(56,189,248,.35)}
+.xp i{box-shadow:0 0 14px var(--cy);background-size:200% 100%;animation:xs 2.4s linear infinite}@keyframes xs{to{background-position:-200% 0}}
+.quest{border-radius:4px 16px 4px 16px}.qb{display:flex;gap:8px;flex-wrap:wrap}
+.nav{margin:16px 0;padding:6px;border-radius:14px}
+.nav a{font:800 12.5px var(--mono);letter-spacing:.04em;padding:9px 14px;border-radius:9px;border:1px solid transparent}
+.nav a.on{background:rgba(56,189,248,.18);border-color:var(--cy);color:var(--cy);box-shadow:0 0 16px rgba(56,189,248,.35)}
+.tabp{display:none}.tabp.on{display:block;animation:tin .35s var(--ease)}@keyframes tin{from{opacity:0}}
+.tabp .sec{margin-top:6px}#termBtn{display:none}#tp-log .term{margin-top:0}#tp-log .tb{height:min(62vh,540px)}
+#tp-arena>.bar{margin-top:0}
+.ph{border-radius:6px 28px 6px 28px}
+.zone{border-style:solid;font-size:14px;padding:9px 8px;background:color-mix(in srgb,var(--c,#38BDF8) 16%,#0a1122);box-shadow:0 0 14px color-mix(in srgb,var(--c,#38BDF8) 40%,transparent)}
+.core .zone{--c:var(--rd)}
+.nt{width:92px!important;height:6px!important;top:0!important;border-radius:0!important;background:var(--c)!important;box-shadow:0 0 12px var(--c);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+#send,#dec,#hack{min-height:56px;font:900 14px var(--mono);letter-spacing:.05em;border-radius:6px 16px 6px 16px}
+#send{box-shadow:0 5px 0 #0b6b94,0 0 26px rgba(56,189,248,.5)}#dec:not([disabled]){box-shadow:0 5px 0 #0a7a54,0 0 26px rgba(52,211,153,.45)}
+#send:active:not([disabled]),#dec:active:not([disabled]){transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.5)}
+#hack{border-color:var(--rd);color:var(--rd);background:rgba(251,113,133,.12)}#hack:hover:not([disabled]){box-shadow:0 8px 28px rgba(251,113,133,.5)}
+.pkt{filter:drop-shadow(0 0 14px var(--pc,#38BDF8))}
+.vault{flex-direction:column;gap:2px;min-height:86px;font-size:15px;border-radius:6px 18px 6px 18px}
+.vault i{font-size:48px;filter:drop-shadow(0 0 14px var(--am))}
+.vault.open{background:rgba(16,185,129,.12);box-shadow:0 0 40px rgba(52,211,153,.55)}.vault.open i{filter:drop-shadow(0 0 14px var(--mi))}
+.vault.bad{background:rgba(251,113,133,.12);box-shadow:0 0 40px rgba(251,113,133,.55);animation:shk .6s}
+.alx{position:absolute;left:8px;right:8px;top:42%;z-index:20;text-align:center;font:900 15px var(--mono);letter-spacing:.08em;color:#fff;background:rgba(200,30,60,.94);border:2px solid var(--rd);padding:10px;border-radius:6px;box-shadow:0 0 34px rgba(251,113,133,.9);opacity:0;transform:scale(.7) rotate(-3deg);pointer-events:none;transition:all .25s var(--ease)}
+.alx.on{opacity:1;transform:scale(1) rotate(-3deg);animation:blk .35s steps(2) 4}@keyframes blk{50%{background:rgba(110,10,30,.96)}}
+#flash{position:fixed;inset:0;z-index:97;pointer-events:none;opacity:0;background:radial-gradient(circle,transparent 40%,rgba(251,113,133,.55))}
+#flash.on{animation:fl .4s steps(2) 4}@keyframes fl{50%{opacity:1}}
+.xpf{position:fixed;z-index:99;pointer-events:none;white-space:nowrap;font:900 clamp(24px,6vw,42px) var(--mono);color:var(--am);text-shadow:0 0 18px var(--am),0 3px 0 #000;animation:xf 1.6s var(--ease) forwards}
+.xpf.bd{color:var(--rd);text-shadow:0 0 18px var(--rd),0 3px 0 #000}
+@keyframes xf{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.25)}100%{opacity:0;transform:translate(-50%,-90px) scale(1)}}
+.pt{position:fixed;z-index:98;pointer-events:none;font-size:20px;animation:pt 1s var(--ease) forwards}@keyframes pt{to{transform:translate(var(--dx),var(--dy)) scale(.4) rotate(280deg);opacity:0}}
+#confetti{z-index:120!important;pointer-events:none!important}
+.wn{border:2px solid var(--am);border-radius:6px 28px 6px 28px;background:#0c1322;color:var(--tx);padding:26px;width:min(520px,92vw);text-align:center}
+.wn[open]{position:fixed;inset:0;margin:auto;height:fit-content;z-index:96;box-shadow:0 0 0 100vmax rgba(3,6,14,.72),0 0 70px rgba(245,184,46,.45)}
+.wn h2{margin:0;font:900 clamp(22px,5vw,32px) var(--mono);color:var(--am);text-shadow:0 0 20px rgba(245,184,46,.6)}.wn h3{margin:4px 0 16px;font-size:18px}
+.wn ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px;text-align:left}.wn li{padding:8px 12px;border-radius:10px;border:1px solid var(--ln);background:rgba(255,255,255,.04);font-size:14px;overflow-wrap:anywhere}
+.wn .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+@media(max-width:600px){.gtop{display:block}.idb{margin-top:12px}.hud-top .xpn{margin-left:0}}
+@media print{#win,#flash,.xpf,.pt,.alx,body::after{display:none!important}}
+
+/* ===== v8: ULTIMATE EDITION ===== */
+.wrap{padding-top:10px!important}
+.hdr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 12px;margin:6px 0}
+.hdr .sp{flex:1}
+.ht{margin:0;font:900 clamp(16px,3.4vw,24px)/1 var(--mono);letter-spacing:.02em;white-space:nowrap;background:linear-gradient(90deg,var(--cy),var(--vi) 55%,var(--mi));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(56,189,248,.45))}
+.idc{font-size:12px;color:var(--mu);padding:3px 10px;border:1px solid var(--am);border-radius:4px 12px 4px 12px;background:rgba(245,184,46,.07)}.idc b{color:var(--tx)}
+.hud1{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px!important;margin:6px 0!important}
+.hud1 .stg,.hud1 .sc,.hud1 .tm{font:800 13px var(--mono);padding:4px 10px;border-radius:8px;border:1px solid var(--ln);background:rgba(255,255,255,.04);white-space:nowrap}
+.hud1 .stg{color:var(--cy);border-color:var(--cy)}.hud1 .sc{color:var(--am)}.hud1 .tm.low{color:var(--rd);border-color:var(--rd);animation:glow 1s ease-in-out infinite}
+.hud1 .xp{flex:1 1 90px;min-width:70px;height:14px}.hud1 .xpn{margin-left:0!important}
+.hud1 .quest{flex:1 1 100%;padding:6px 10px}.hud1 .hp i{font-size:19px}
+#keyBox>summary{display:none}#keyBox:not([open]){margin:0;border:0;background:none;height:0;overflow:hidden}
+.s4{padding:16px;margin:10px 0}.s4 h2{margin:0 0 8px;font:900 18px var(--mono);color:var(--rd)}.s4 p{margin:0;color:var(--mu)}
+.s4r{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.s4r input{width:110px;min-height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--rd);background:#0a1020;font:700 22px var(--mono);color:var(--rd)}
+.s4.shake{animation:shk .6s}.s4mode #stage,.s4mode #ringkas{display:none}
+.nav{margin:6px 0!important}.hint{margin:4px 0 8px}
+#sdB1[hidden],#sdB2[hidden]{display:none}
+@media(max-width:600px){.hdr .idc{flex:1 1 100%;order:3}.gtop{display:block}}
+
+/* ===== final: tata letak ringkas ===== */
+#keyBox:not([open]){display:none}
+.hud1{flex-wrap:wrap}.hud1 .xpn{display:none}.hud1 .xp{flex:0 1 90px}
+.hud1 .quest{flex:1 1 100%;margin:0;flex-wrap:nowrap;padding:4px 8px;gap:8px}.hud1 .quest>div{flex:1}.quest b,.quest p{display:inline;font-size:13px;margin:0 6px 0 0}
+@media(min-width:1000px){.hud1{flex-wrap:nowrap}.hud1 .quest{flex:1 1 0}}
+@media(max-width:520px){.hud1 .quest{flex-wrap:wrap}.hud1 .quest>div{flex:1 1 100%}}
+#tp-arena>.bar{align-items:center;gap:8px;margin:8px 0}.bar .hint{margin:0 0 0 auto;font:700 12.5px var(--mono)}
+.stage{margin-top:12px}
+@media(min-width:1180px){.hdr{flex-wrap:nowrap;gap:6px}.hdr .ht{font-size:19px}.hdr .btn.sm{padding:0 9px;font-size:12px;white-space:nowrap}.hdr .idc{font-size:11px;white-space:nowrap}}
+.stage>section{border-radius:6px 28px 6px 28px}
+@media(min-width:900px){.stage{align-items:stretch}.stage>section{height:100%;max-width:none}.ph>#send,.ph>#dec{margin-top:auto}}
+#hp[hidden]{display:none}
+/* ===== transisi ganti mode ===== */
+:root{--eo:cubic-bezier(.16,1,.3,1);--ei:cubic-bezier(.7,0,.84,0)}
+#hud{--acc:var(--cy);transition:border-color .65s var(--eo),box-shadow .65s var(--eo)}
+#hud.is-free{--acc:var(--vi);border-color:var(--vi);box-shadow:0 0 0 1px rgba(167,139,250,.25),0 0 32px rgba(167,139,250,.2),inset 0 1.5px 0 rgba(255,255,255,.22)}
+@media(prefers-reduced-motion:no-preference){
+/* sapuan memakai ::before karena ::after sudah dipakai border neon berputar */
+#hud.mode-sweep::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;background:linear-gradient(105deg,transparent 38%,color-mix(in srgb,var(--acc) 30%,transparent) 48%,rgba(255,255,255,.22) 50%,color-mix(in srgb,var(--acc) 30%,transparent) 52%,transparent 62%) no-repeat;background-size:250% 100%;animation:modeSweep .65s cubic-bezier(.45,0,.25,1) both}
+.mode-anim{animation:modeIn .48s var(--eo) var(--d,0ms) both}
+.mode-out{animation:modeOut .28s var(--ei) forwards;pointer-events:none}
+.mode-pop{animation:modePop .55s var(--eo) both}
+.mode-text{position:relative;animation:modeText .48s var(--eo) var(--d,0ms) both}
+.mode-fade{animation:modeFade .45s var(--eo) both}
+.mode-stage{animation:modeStage .48s var(--eo) var(--d,0ms) both}
+.mode-glow{animation:hudGlow .9s var(--eo)}
+}
+@keyframes modeSweep{from{background-position:115% 0}to{background-position:-15% 0}}
+@keyframes modeIn{from{opacity:0;translate:0 10px;scale:.88;filter:blur(4px)}to{opacity:1;translate:0 0;scale:1;filter:blur(0)}}
+@keyframes modeOut{to{opacity:0;scale:.85;filter:blur(3px)}}
+@keyframes modePop{0%{opacity:0;scale:.7}45%{opacity:1;scale:1.14}68%{scale:.96}85%{scale:1.02}100%{scale:1}}
+@keyframes modeText{from{opacity:0;left:12px}to{opacity:1;left:0}}
+@keyframes modeFade{from{opacity:0}}
+@keyframes modeStage{from{opacity:.4;translate:0 10px;scale:.992}to{opacity:1;translate:0 0;scale:1}}
+@keyframes hudGlow{35%{box-shadow:0 0 34px rgba(56,189,248,.75),inset 0 0 18px rgba(56,189,248,.2)}}
+/* ===== selaras poster ===== */
+.hdr.hdr{flex-wrap:wrap}.hdr.hdr .idc{flex:1 1 100%;order:3;white-space:normal;font-size:12.5px;padding:6px 12px}
+.alur{margin:8px 0;padding:10px 14px}.alur p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:0 0 8px;font:700 12.5px var(--mono);color:var(--mu)}.alur p b{color:var(--cy)}.alur p span{color:var(--tx)}
+.alur ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.alur li{font:700 12.5px var(--mono);padding:6px 11px;border-radius:99px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent)}
+@media(min-width:1000px){.alur li+li::before{content:"→";margin-right:10px;color:var(--mu)}}
+.s4mode #alur{display:none}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wrap">
+<header>
+  <div class="glass hdr nb"><h1 class="ht">🛡️ CYBER DEFENDER: RSA</h1>
+  <span class="idc"><b>Rehan Syah Vahlevi</b> · NIM: <b>F1E126073</b> · Kelas: <b>R-001</b> · Mata Kuliah: <b>Matematika Diskrit</b> · Program Studi Sistem Informasi — Universitas Jambi</span><span class="sp"></span>
+  <button class="btn cy sm" id="modeBtn" type="button">🎯 Mode Misi</button><button class="btn gh sm" id="keyBtn" type="button">⚙️ Kunci (p,q)</button><button class="btn gh sm" id="profBtn" type="button" aria-haspopup="dialog">👤 Profil</button><button class="btn gh sm" id="guideBtn" type="button" aria-haspopup="dialog" aria-controls="guide">? Panduan</button><button class="btn gh sm" id="sndBtn" type="button" aria-pressed="true">🔊 SFX</button></div>
+  <section class="glass hud hud1 nb" id="hud" aria-label="HUD game">
+    <span class="lvl" id="lvl">Lv.1</span><span class="stg" id="stg">STAGE 1/5</span><span class="sc" id="sc">SKOR 0 · x1</span>
+    <div class="xp" id="xpbar" role="progressbar" aria-label="Poin pengalaman" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0"><i id="xpfill"></i></div><span class="xpn" id="xpn">0 / 500 XP</span>
+    <span class="hp" id="hp" role="img" aria-label="Integritas data: 3 dari 3 nyawa"><i>❤️</i><i>❤️</i><i>❤️</i></span><span class="tm" id="tm">⏱ —</span>
+    <div class="quest" id="quest"><div aria-live="polite"><b id="qT"></b><p id="qD"></p></div><span class="qb"><button class="btn cy sm" id="qGo" type="button">▶ Lanjut</button><button class="btn rd sm" id="autoGo" type="button">⚡ Demo</button></span></div>
+  </section>
+  <details class="fold" id="keyBox"><summary id="keySum">⚙️ Atur Kunci (p, q)</summary><div class="fold-in">
+  <section class="glass params nb" aria-label="Parameter kunci aktif">
+    <div style="--c:var(--vi)"><h2>Parameter (p, q, φ(n))</h2><div class="row"><span class="kv"><i>p</i><span id="vp"></span></span><span class="kv"><i>q</i><span id="vq"></span></span><span class="kv"><i>φ(n)</i><span id="vphi"></span></span></div></div>
+    <div style="--c:var(--cy)"><h2>Kunci publik (e, n)</h2><div class="row"><span class="kv"><i>e</i><span id="ve"></span></span><span class="kv"><i>n</i><span id="vn"></span></span></div></div>
+    <div style="--c:var(--am)"><h2>Kunci privat (d)</h2><div class="row"><span class="kv"><i>🔑 d</i><span id="vd"></span></span></div></div>
+  </section>
+  <p class="legend"><b>Legenda parameter:</b> p &amp; q = dua bilangan prima rahasia · n = hasil kali p × q · φ(n) = batas hitung pengacak · e = gembok publik (boleh diketahui siapa saja) · d = kunci emas rahasia (hanya milik penerima).</p>
+  <div class="acts">
+    <div class="sel"><label for="preset">Preset pasangan prima</label>
+      <select id="preset"><option value="poster">Default Poster (p=61, q=53)</option><option value="kecil">Prima Kecil (p=17, q=11)</option><option value="sedang">Prima Sedang (p=101, q=103)</option></select></div>
+    <button class="btn gh" id="toCustom" type="button">✏️ Buat Kunci Kustom →</button></div>
+  </div></details>
+  
+</header>
+<nav class="nav" aria-label="Navigasi bagian"><a href="#stage">🎮 ARENA MISI</a><a href="#lab">🧪 LAB RUMUS</a><a href="#sec">🛡️ UJI KEAMANAN</a><a href="#tools">🧰 ALAT &amp; EKSPOR</a><a href="#term">💻 LOG TERMINAL</a><span class="sp"></span><button class="btn cy sm" id="demo2" type="button">▶ Presentasi</button><button class="btn gh sm" id="shr" type="button">Bagikan</button></nav>
+
+<main>
+<div class="tabp on" id="tp-arena">
+<div class="bar">
+    <button class="btn cy" id="demo" type="button">▶ Uji Contoh Poster (“A”)</button><button class="btn rd" id="demoH" type="button">⚡ Uji Simulasi Hack</button><button class="btn gh" id="resetAll" type="button">↺ Reset</button>
+    <p class="hint" id="khint"></p>
+  </div>
+<section class="glass nb s4" id="s4" hidden aria-labelledby="s4t"><h2 id="s4t">🕵️ PEMBURU KUNCI PENYADAP</h2>
+<p>Kamu menyadap kunci publik <b>n = 187</b> dan <b>e = 7</b>. Faktorkan n menjadi dua bilangan prima p × q, lalu bongkar kunci privat <b>d</b> (7·d ≡ 1 mod φ(n)).</p>
+<div class="s4r"><input id="s4p" inputmode="numeric" placeholder="p" aria-label="faktor p"><b>×</b><input id="s4q" inputmode="numeric" placeholder="q" aria-label="faktor q"><button class="btn rd" id="s4go" type="button">🔓 BONGKAR KUNCI</button></div><div class="note" id="s4o" role="status"></div></section>
+<section class="glass alur" id="alur" aria-label="Alur utama contoh poster">
+  <p><b>Contoh poster</b><span>p=61 · q=53 · n=3233 · e=17 · d=2753</span></p>
+  <ol><li style="--c:var(--cy)">PLAINTEXT “A” = 65</li><li style="--c:var(--in)">ENKRIPSI · c ≡ m<sup>e</sup> (mod n)</li><li style="--c:var(--vi)">CIPHERTEXT c = 2790</li><li style="--c:var(--in)">DEKRIPSI · m ≡ c<sup>d</sup> (mod n)</li><li style="--c:var(--mi)">m = 65 (utuh)</li></ol>
+</section>
+<div class="stage" id="stage">
+  <svg class="pipe" id="pipe" aria-hidden="true"><path id="p1" stroke="#38BDF8"/><path id="p2" stroke="#34D399"/></svg>
+  <div class="pkt" id="pkt"></div><div class="tr"></div><div class="tr"></div><div class="tr"></div><div class="tr"></div><div class="tr"></div>
+
+  <section class="ph spot" id="ps" aria-labelledby="t1">
+    <i class="nt"></i>
+    <div class="zone">🛰️ KONSOL PENGIRIM<small>PLAYER 1</small></div>
+    <div class="sb"><span id="t1">PENGIRIM</span><span class="st"><b class="sg"><u></u><u></u><u></u><u></u></b><b class="bt"></b><b class="e2e">E2E</b></span></div>
+    <div><label class="lbl" for="msg">Pesan</label>
+      <input class="txt" id="msg" type="text" value="A" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Ketik pesan…">
+      <div class="err" id="msgErr" role="alert"></div></div>
+    <div><div class="lbl" style="margin-bottom:7px">Kartu energi: karakter &amp; nilai ASCII (m)</div><div class="chips" id="ascii" aria-live="polite"></div></div>
+    <div class="pk" id="pkS"></div>
+    <button class="btn cy" id="send" type="button">⚡ ENKRIPSI &amp; LUNCURKAN</button>
+    <button class="btn gh sm" id="rs" type="button">↺ Reset</button>
+  </section>
+
+  <section class="glass core spot" aria-label="Perisai kriptografi dan jaringan publik">
+    <div class="zone">📡 ZONA RADAR &amp; PENYADAP<small>DANGER ZONE</small></div>
+    <span class="sig" id="sig" role="status">● Memindai jalur…</span><div class="alx" id="alx" aria-hidden="true">⚠️ ALERT: INTERCEPTED!</div>
+    <div class="shield" id="shield"><i class="radar" aria-hidden="true"></i><i class="sw"></i><div class="calc" id="calc" aria-hidden="true"></div><svg viewBox="0 0 240 240" aria-hidden="true">
+      <defs><path id="rg" d="M120,120 m-104,0 a104,104 0 1,1 208,0 a104,104 0 1,1 -208,0"/><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#818CF8"/><stop offset="1" stop-color="#38BDF8" stop-opacity=".6"/></linearGradient></defs>
+      <circle cx="120" cy="120" r="114" fill="none" stroke="#26334D" stroke-dasharray="2 7"/>
+      <g class="ring"><text font-size="11" fill="#38BDF8" fill-opacity=".75" font-family="monospace" letter-spacing="3"><textPath href="#rg">0101100110100110010110101001100101101010011010010110</textPath></text></g>
+      <g class="beat" id="beat"><path d="M120 44 L170 62 V120 C170 152 148 172 120 188 C92 172 70 152 70 120 V62 Z" fill="url(#sg)" stroke="#38BDF8" stroke-width="3"/><rect x="104" y="108" width="32" height="28" rx="6" fill="#38BDF8"/><path d="M110 108 v-9 a10 10 0 0 1 20 0 v9" fill="none" stroke="#E6EDF7" stroke-width="5"/><circle cx="120" cy="121" r="3.5" fill="#0C1322"/></g>
+      <g id="key"><circle cx="82" cy="212" r="11" fill="none" stroke="#F5B82E" stroke-width="5"/><path d="M93 212 H160 M142 212 v12 M153 212 v9" stroke="#F5B82E" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+    </svg></div>
+    <div class="fm"><span>C ≡ M<sup>e</sup> (mod n)</span><span>M ≡ C<sup>d</sup> (mod n)</span></div>
+    <div class="track" id="track"><i></i><span id="trackT">Menunggu paket dari pengirim…</span></div>
+    <div><div class="lbl" style="margin-bottom:7px">Ciphertext di jaringan (bisa diedit)</div><div class="chips" id="cipher"></div></div>
+    <p class="note">Penyadap hanya melihat angka ini. Ketik langsung pada badge untuk mengubah sandi.</p>
+    <div class="acts"><button class="btn rd" id="hack" type="button" disabled>😈 SIMULASI HACK</button><button class="btn gh" id="restore" type="button" disabled>🛡️ TANGKAL &amp; PULIHKAN</button></div>
+  </section>
+
+  <section class="ph r spot" id="pr" aria-labelledby="t3">
+    <i class="nt"></i>
+    <div class="zone">🏦 BRANKAS PENERIMA<small>VAULT</small></div>
+    <div class="sb"><span id="t3">PENERIMA</span><span class="st"><b class="sg"><u></u><u></u><u></u><u></u></b><b class="bt"></b><b class="e2e">E2E</b></span></div>
+    <div class="pk g" id="pkR"></div>
+    <div class="vault" id="vault" role="status"><i aria-hidden="true">🔑</i><span id="vaultT">🔒 Terkunci</span></div>
+    <button class="btn gn" id="dec" type="button" disabled>🔓 DEKRIPSI</button>
+    <div class="out ph0" id="out"><div class="big" id="outT">Hasil dekripsi muncul di sini</div><div class="sm" id="outA"></div></div>
+    <div class="status" id="status" role="status" aria-live="polite"><span class="ic" id="stIc">⏳</span><div><b id="stT">Menunggu dekripsi</b><span id="stD">Belum ada pesan yang didekripsi.</span></div></div>
+    <button class="btn gh sm" id="rr" type="button">↺ Reset</button>
+  </section>
+</div>
+
+<section class="glass nb sum" id="ringkas" aria-labelledby="sumT"><h2 id="sumT">Ringkasan visual: apa yang terjadi pada pesanmu?</h2><p>Intinya: siapa pun bisa mengunci pesan, hanya penerima yang bisa membukanya. Angka di bawah ikut berubah setiap kamu mengetik atau mengirim pesan.</p>
+<div class="flow pv" id="flow" aria-live="polite">
+<div id="g1"><small>1 · Pesan asli</small><b id="f1">“A”</b><span>Huruf yang kamu ketik</span></div><i>→</i>
+<div id="g2"><small>2 · Kode ASCII</small><b id="f2">65</b><span>Huruf diubah jadi angka</span></div><i>→</i>
+<div class="s3" id="g3"><small>3 · Sandi teracak</small><b id="f3">2790</b><span>Angka acak di jaringan</span></div><i>→</i>
+<div class="s4" id="g4"><small>4 · Kembali utuh</small><b id="f4">…</b><span>Dibuka dengan kunci rahasia</span></div></div>
+<details class="fold" id="kamus"><summary>📖 Analogi Kotak Surat &amp; Kamus Istilah Pemula</summary><div class="fold-in"><div class="box3">
+<div style="--c:var(--cy)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V9a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v8z"/><path d="M12 17v4M8 21h8M8 10h5"/></svg><span><b>Kotak surat umum = kunci publik (e, n).</b> Siapa pun boleh memasukkan surat, lalu menguncinya dengan gembok ini.</span></div>
+<div style="--c:var(--vi)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 8l9 6 9-6"/></svg><span><b>Surat terkunci di jalan.</b> Penyadap hanya melihat angka acak seperti 2790, bukan isi suratnya.</span></div>
+<div style="--c:var(--am)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg><span><b>Kunci emas = kunci privat (d).</b> Hanya pemilik kotak yang punya kunci untuk membuka dan membaca surat.</span></div></div>
+<div class="gloss"><h3>Kamus Istilah Kriptografi (Glosarium Pemula)</h3><ul>
+<li style="--c:var(--cy)"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5"/></svg>Plaintext (Pesan Asli)</strong>Teks atau huruf yang masih terbaca normal sebelum dikunci.</li>
+<li style="--c:var(--vi)"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/></svg>Kode ASCII</strong>Standar komputer mengubah setiap huruf menjadi angka (misalnya huruf “A” = 65) agar bisa dihitung dengan rumus matematika.</li>
+<li style="--c:var(--am)"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg>Ciphertext (Sandi Teracak)</strong>Hasil perhitungan modulo berupa angka acak (misalnya 2790) yang aman dikirim lewat internet.</li>
+<li style="--c:var(--mi)"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Aritmetika Modular (mod)</strong>Sistem hitung melingkar seperti jarum jam (sisa pembagian) yang membuat sandi mudah dikunci tetapi sangat sulit dibongkar tanpa kunci privat.</li>
+</ul></div></div></details></section>
+</div>
+<div class="tabp" id="tp-log">
+<button class="btn gh termbtn" id="termBtn" type="button" aria-expanded="false" aria-controls="term">💻 Buka Terminal Log Perhitungan</button>
+<section class="term nb shut" inert id="term" aria-labelledby="tt">
+  <div class="th"><i></i><i></i><i></i><span id="tt">rsa-terminal · log perhitungan langkah demi langkah</span><button class="btn gh sm" id="copy" type="button">Salin Log</button></div>
+  <div class="tb" id="log" role="log" aria-live="polite" tabindex="0" aria-label="Log perhitungan"></div>
+</section>
+
+</div>
+<div class="tabp" id="tp-lab">
+<section class="sec" id="lab"><h2>Lab Aritmetika Modular</h2><p>Bongkar rumus di balik enkripsi dengan angkamu sendiri. Isian ikut kunci aktif.</p><div class="g3">
+<div class="glass nb lc"><h3 style="color:var(--cy)">Pangkat modular a<sup>b</sup> mod n</h3><p class="why">Cara menghitung pangkat besar tanpa angka raksasa: tiap langkah hanya menyimpan sisa pembagian dengan n, seperti jarum jam yang kembali ke awal.</p><div class="fld"><label>a<input id="pa" type="number" min="0" value="65"></label><label>b<input id="pb" type="number" min="0" value="17"></label><label>n<input id="pn" type="number" min="2" value="3233"></label></div><div class="res" id="pr1"></div></div>
+<div class="glass nb lc"><h3 style="color:var(--vi)">Euclidean &amp; invers modular</h3><p class="why">Mencari pembagi bersama terbesar, lalu “kebalikan” e dalam hitungan jam modular yang menjadi kunci privat d. φ(n) adalah batas hitung pengacak kunci.</p><div class="fld"><label>a (mis. e)<input id="ea" type="number" min="1" value="17"></label><label>m (mis. φ(n))<input id="em" type="number" min="1" value="3120"></label></div><div class="res" id="er"></div></div>
+<div class="glass nb lc"><h3 style="color:var(--mi)">Saringan Eratosthenes</h3><p class="why">Cara kuno menemukan bilangan prima: coret kelipatan 2, 3, 5, 7, dan yang tidak tercoret adalah prima, bahan dasar gembok digital.</p><div class="sv" id="sv"></div><div class="fld" style="align-items:center"><span class="res" id="sr" style="flex:1 1 120px"></span><button class="btn gh sm" id="sa" type="button">Animasi</button><button class="btn cy sm" id="su" type="button" disabled>Pakai p &amp; q</button></div></div>
+<div class="glass nb lc"><h3 style="color:var(--am)">Kunci kustom</h3><p class="why">Pilih dua bilangan prima sendiri, lalu simulasi menghitung ulang gembok (kunci publik) dan kunci rahasia (kunci privat) yang baru.</p><div class="fld"><label>p<input id="cp" type="number" value="61"></label><label>q<input id="cq" type="number" value="53"></label><label>e (opsional)<input id="ce2" type="number" placeholder="otomatis"></label></div><button class="btn cy sm" id="cu" type="button">Terapkan ke simulasi</button><div class="res" id="ce"></div></div>
+</div></section>
+</div>
+<div class="tabp" id="tp-sec">
+<section class="sec" id="sec"><h2>Keamanan &amp; Metrik</h2><p>Ukur seberapa efektif, cepat, dan akurat sistem ini, lalu coba menyerangnya.</p><div class="g3">
+<div class="glass nb lc"><h3 style="color:var(--mi)">Uji otomatis ASCII 32–126</h3><p class="why">Menguji 95 huruf, angka, dan simbol umum: dikunci lalu dibuka lagi, dan semuanya harus kembali sama persis.</p><div class="rings" id="rings"></div><button class="btn gn" id="ta" type="button">Jalankan uji</button><div class="res" id="tr2"></div></div>
+<div class="glass nb lc"><h3 style="color:var(--rd)">Serangan penyadap</h3><p class="why">Penyadap mencoba membagi n satu per satu untuk menemukan dua prima rahasia, dan huruf kembar yang menghasilkan sandi sama membocorkan pola; padding OAEP adalah teknik pengaman modern agar huruf kembar tidak menghasilkan sandi yang sama.</p><p class="note">Penyerang hanya tahu (e, n). Jika n bisa difaktorkan, d ikut terbongkar.</p><div class="acts"><button class="btn rd" id="fa" type="button">Faktorkan n</button><button class="btn gh" id="fq" type="button">Analisis pola sandi</button></div><div class="res" id="fr"></div></div>
+</div></section>
+</div>
+<div class="tabp" id="tp-tools">
+<section class="sec" id="tools"><h2>Alat Manual &amp; Ekspor</h2><p>Enkripsi teks sendiri, tempel sandi untuk didekripsi, lalu simpan hasilnya.</p><div class="g3">
+<div class="glass nb lc"><h3 style="color:var(--cy)">Teks → sandi</h3><textarea class="ta" id="ti" aria-label="Teks" maxlength="60">A</textarea><div class="fld"><label>Format<select id="fmt"><option value="dec">Desimal</option><option value="hex">Heksadesimal</option><option value="bin">Biner</option></select></label></div><div class="res" id="o1"></div></div>
+<div class="glass nb lc"><h3 style="color:var(--mi)">Sandi → teks</h3><textarea class="ta" id="tc" aria-label="Sandi" placeholder="2790 atau 0xAE6 atau 0b101011100110"></textarea><div class="res" id="o2"></div></div>
+<div class="glass nb lc"><h3 style="color:var(--am)">Ekspor &amp; bagikan</h3><div class="acts"><button class="btn gh" id="x1" type="button">Unduh laporan .txt</button><button class="btn gh" id="x2" type="button">Unduh kunci .json</button><button class="btn cy" id="x3" type="button">Salin tautan demo</button><button class="btn gh" id="x4" type="button">🖨 Cetak / Simpan PDF</button></div></div>
+</div></section>
+</div>
+</main>
+<section id="rpt" aria-hidden="true"></section>
+<footer><b>Rehan Syah Vahlevi</b> | NIM: F1E126073 | Kelas: R-001 | Mata Kuliah: Matematika Diskrit | Program Studi Sistem Informasi — Universitas Jambi<br>Proyek edukasi: bilangan prima sengaja kecil agar mudah diikuti, jadi <b>tidak aman</b> untuk data nyata.</footer>
+</div>
+<dialog class="gd" id="guide" aria-labelledby="guideT">
+<div class="gd-h"><h2 id="guideT">Panduan Cepat Menggunakan Fitur</h2><button class="btn gh sm" id="guideX" type="button" aria-label="Tutup panduan">✕</button></div>
+<div class="gd-g">
+<article class="gd-c" style="--c:var(--cy)"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>1. Simulasi Pengirim–Jaringan–Penerima</h3><p>Ketik pesan di HP <b>Pengirim</b> dan lihat kode ASCII-nya, lalu tekan <b>⚡ ENKRIPSI &amp; LUNCURKAN</b>. Di jaringan, sabotase angka ciphertext dengan mengetik langsung pada badge atau tombol <b>😈 SIMULASI HACK</b>. Terakhir, tekan <b>🔓 DEKRIPSI</b> di HP Penerima.</p><button class="btn gh sm" type="button" data-go="stage">Coba Sekarang →</button></article>
+<article class="gd-c" style="--c:var(--am)"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>2. Mode Demo Otomatis</h3><p>Cukup 1 klik untuk presentasi atau pengunjung pameran. <b>▶ Uji Contoh Poster</b> memperagakan 65 → 2790 → 65. <b>⚡ Uji Simulasi Hack</b> menunjukkan akibatnya bila sandi diubah di tengah jalan. Ikuti keterangan di bagian bawah layar.</p><button class="btn gh sm" type="button" data-go="demo">Coba Sekarang →</button></article>
+<article class="gd-c" style="--c:var(--vi)"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></svg>3. Lab Aritmetika Modular</h3><p>Coba <b>pangkat modular</b> (Square-and-Multiply) dan <b>Extended Euclidean</b> dengan angkamu sendiri. Klik dua prima di <b>Saringan Eratosthenes</b>, atau isi p dan q pada <b>Kunci kustom</b>, lalu terapkan ke simulasi.</p><button class="btn gh sm" type="button" data-go="lab">Coba Sekarang →</button></article>
+<article class="gd-c" style="--c:var(--mi)"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>4. Keamanan, Metrik &amp; Ekspor</h3><p>Jalankan uji <b>95 karakter ASCII</b> dan coba <b>Faktorkan n</b>. Di tab <b>Alat &amp; Ekspor</b>, ubah teks ke sandi atau sebaliknya, unduh kunci dan laporan, atau tekan <b>Cetak / Simpan PDF</b>.</p><button class="btn gh sm" type="button" data-go="sec">Coba Sekarang →</button></article>
+</div>
+</dialog>
+<dialog class="gd" id="prof" aria-labelledby="profT"><div class="gd-h"><h2 id="profT">👤 Profil Agen &amp; Pencapaian</h2><button class="btn gh sm" id="profX" type="button" aria-label="Tutup">✕</button></div>
+<p><b>Rehan Syah Vahlevi</b> · NIM F1E126073 · Kelas R-001<br>Program Studi Sistem Informasi — Universitas Jambi<br>Mata Kuliah: Matematika Diskrit</p>
+<p><span class="rank" id="rank">Agen Pemula</span> · <span id="profS"></span></p>
+<p id="profFree" hidden>🧪 Mode Bebas aktif — progres XP, skor, dan lencana hanya dicatat pada Mode Misi.</p>
+<ul class="badges" id="badges" aria-label="Lencana pencapaian"><li><span aria-hidden="true">📨</span>Kurir Rahasia</li><li><span aria-hidden="true">🔓</span>Pembuka Brankas</li><li><span aria-hidden="true">🕵️</span>Pemburu Sabotase</li><li><span aria-hidden="true">🧪</span>Peneliti Sandi</li></ul>
+<div class="acts" style="margin-top:12px"><button class="btn gh sm" id="gameReset" type="button">↺ Reset Misi</button></div></dialog>
+<dialog class="wn" id="sd" aria-labelledby="sdT"><h2 id="sdT"></h2><ul id="sdL"></ul><div class="acts"><button class="btn cy" id="sdB1" type="button"></button><button class="btn gh" id="sdB2" type="button" hidden></button></div></dialog>
+<div id="flash" aria-hidden="true"></div>
+<dialog class="wn" id="win" aria-labelledby="wnT"><h2 id="wnT">🏆 MISSION COMPLETE</h2><h3>MASTER KRIPTOGRAFI</h3><ul id="wnL"></ul><div class="acts"><button class="btn cy" id="wnAgain" type="button">Main Lagi (Reset Misi)</button><button class="btn gh" id="wnNext" type="button">Lanjut ke Lab / Cetak Laporan</button></div></dialog>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="prog"></div><div id="cap" role="status" aria-live="polite"></div><div id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id),RM=matchMedia("(prefers-reduced-motion: reduce)").matches,sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+/* ===== Matematika (BigInt) ===== */
+const PRESETS={poster:[61n,53n],kecil:[17n,11n],sedang:[101n,103n]};
+const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
+function egcd(a,b){let or=a,r=b,os=1n,s=0n,ot=0n,t=1n;while(r!==0n){const q=or/r;[or,r]=[r,or-q*r];[os,s]=[s,os-q*s];[ot,t]=[t,ot-q*t]}return[or,os,ot]}
+function modInv(a,m){const[g,x]=egcd(a,m);if(g!==1n)throw new Error("Invers tidak ada");return((x%m)+m)%m}
+function modPow(b,e,m){let r=1n;b%=m;while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r}
+function makeKeys(p,q,e0){const n=p*q,phi=(p-1n)*(q-1n);let e=e0||17n;while(gcd(e,phi)!==1n)e+=2n;return{p,q,n,phi,e,d:modInv(e,phi)}}
+/* ===== State ===== */
+const STATE={modeAnimId:0,K:null,sent:null,busy:false,run:0,lastN:0,epoch:0,mode:"mission",stage:0,score:0,combo:1,lives:3,time:0,tick:0,xp:0,got:[false,false,false,false],paused:false,over:false,sab:0,incoming:false,target:"",wasT:false,wasOpen:false,wasBad:false};
+const RX=/(\d+\^\d+ mod \d+)|(\[\d+\])|(= \d+)|('[^']*'|"[^"]*")|(→)/g,HC=["f","ix","r","s","ar"];
+function hl(el,t){let last=0,m;RX.lastIndex=0;while((m=RX.exec(t))){if(m.index>last)el.append(t.slice(last,m.index));const s=document.createElement("span");s.className=HC[m.slice(1).findIndex(Boolean)];s.textContent=m[0];el.append(s);last=RX.lastIndex}if(last<t.length)el.append(t.slice(last))}
+function log(t,c){const b=$("log"),d=document.createElement("div");if(c)d.className=c;hl(d,t);const a=b.querySelector(".act");if(a)a.classList.remove("act");d.classList.add("act");b.appendChild(d);while(b.childNodes.length>400)b.removeChild(b.firstChild);b.scrollTop=b.scrollHeight}
+const logClear=()=>{$("log").textContent=""};
+function bootLog(){
+  log("$ rsa --init "+STATE.K.p+" "+STATE.K.q,"cy");
+  log("  n    = p × q = "+STATE.K.p+" × "+STATE.K.q+" = "+STATE.K.n,"vi");
+  log("  φ(n) = (p−1)(q−1) = "+(STATE.K.p-1n)+" × "+(STATE.K.q-1n)+" = "+STATE.K.phi,"vi");
+  log("  e    = "+STATE.K.e+"   (FPB(e, φ(n)) = "+gcd(STATE.K.e,STATE.K.phi)+")","cy");
+  log("  d    = e⁻¹ mod φ(n) = "+STATE.K.d+"   (Extended Euclidean; cek: "+STATE.K.e+" × "+STATE.K.d+" mod "+STATE.K.phi+" = "+(STATE.K.e*STATE.K.d%STATE.K.phi)+")","am");
+  log("$ menunggu pesan…","mu");
+}
+function showKeys(){
+  const hide=secret(),c=STATE.K;
+  [["vp","p"],["vq","q"],["vphi","phi"],["ve","e"],["vn","n"],["vd","d"]].forEach(([i,k])=>{if(hide&&k!=="e"&&k!=="n"){const el=$(i);el._r=(el._r||0)+1;el.dataset.v=0;el.textContent="?"}else roll($(i),Number(c[k]))});
+  $("pkS").textContent="Kunci publik (e, n) = ("+STATE.K.e+", "+STATE.K.n+")";
+  $("pkR").textContent="Kunci privat d = "+STATE.K.d+" (rahasia)";
+  $("khint").innerHTML=hide?"🔒 n="+STATE.K.n+" · e="+STATE.K.e+" · p, q, d disembunyikan":"🔑 p="+STATE.K.p+" · q="+STATE.K.q+" · n="+STATE.K.n+" · e="+STATE.K.e+" · d="+STATE.K.d;
+  $("keySum").textContent="⚙️ Atur Kunci (p, q)";if(!hide)sync();ringkas();
+}
+const setKeys=k=>{STATE.K=makeKeys(...PRESETS[k]);showKeys()};
+/* ===== Jalur & paket data ===== */
+function layout(){
+  if(!$("stage").offsetWidth)return;
+  const R=(el,ox=0,oy=0)=>{const l=el.offsetLeft+ox,t=el.offsetTop+oy,w=el.offsetWidth,h=el.offsetHeight;return{l,r:l+w,t,b:t+h,x:l+w/2,y:t+h/2}};
+  const core=$("shield").parentElement,a=R($("ps")),b=R($("pr")),s=R($("shield"),core.offsetLeft,core.offsetTop);let d1,d2;
+  if(innerWidth>=900){d1=`M${a.r} ${a.y} C${a.r+70} ${a.y} ${s.x-90} ${s.y} ${s.x} ${s.y}`;d2=`M${s.x} ${s.y} C${s.x+90} ${s.y} ${b.l-70} ${b.y} ${b.l} ${b.y}`}
+  else{d1=`M${a.x} ${a.b} C${a.x} ${a.b+50} ${s.x} ${s.y-110} ${s.x} ${s.y}`;d2=`M${s.x} ${s.y} C${s.x} ${s.y+90} ${b.x} ${b.t-90} ${b.x} ${b.t}`}
+  $("p1").setAttribute("d",d1);$("p2").setAttribute("d",d2);
+}
+function hidePkt(){$("pkt").style.display="none";document.querySelectorAll(".tr").forEach(t=>t.style.display="none")}
+function fly(path,txt,col,ms){
+  return new Promise(res=>{
+    if(RM){res();return}
+    layout();const L=path.getTotalLength(),pk=$("pkt"),tr=[...document.querySelectorAll(".tr")],my=STATE.run,t0=performance.now();
+    pk.textContent=txt;[pk,...tr].forEach(e=>{e.style.setProperty("--pc",col);e.style.display="block"});
+    (function f(now){
+      if(my!==STATE.run){hidePkt();res();return}
+      const p=Math.min(1,(now-t0)/ms),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,pt=path.getPointAtLength(L*e);
+      pk.style.transform=`translate(${pt.x}px,${pt.y}px) translate(-50%,-50%)`;
+      tr.forEach((d,i)=>{const q=path.getPointAtLength(L*Math.max(0,e-(i+1)*.03));d.style.transform=`translate(${q.x}px,${q.y}px) translate(-50%,-50%)`;d.style.opacity=(1-i/tr.length)*.7});
+      p<1?requestAnimationFrame(f):res();
+    })(t0);
+  });
+}
+function scramble(el,fin,ms){
+  const my=STATE.run;return new Promise(res=>{
+    if(RM){el.textContent=fin;res();return}
+    const cs="01ABCDEF#%$@&*?<>/",t0=performance.now();
+    (function f(n){if(my!==STATE.run){res();return}const p=Math.min(1,(n-t0)/ms),k=Math.floor(p*fin.length);let s="";
+      for(let i=0;i<fin.length;i++)s+=(i<k||fin[i]===" ")?fin[i]:cs[Math.random()*cs.length|0];
+      el.textContent=s;p<1?requestAnimationFrame(f):(el.textContent=fin,res())})(t0);
+  });
+}
+/* ===== Efek: counter, pulse, shockwave ===== */
+function roll(el,to){const from=Number(el.dataset.v||0),id=el._r=(el._r||0)+1;el.dataset.v=to;
+  if(RM||from===to){el.textContent=to;return}
+  const t0=performance.now();(function f(n){if(el._r!==id)return;const p=Math.min(1,(n-t0)/650),e=1-Math.pow(1-p,3);el.textContent=p<1?Math.round(from+(to-from)*e):to;if(p<1)requestAnimationFrame(f)})(t0)}
+async function pulse(items,my){const c=$("calc");
+  for(const[a,b,r]of items){if(my!==STATE.run)break;
+    c.className="calc on s0";c.textContent=a;await sleep(260);if(my!==STATE.run)break;
+    c.className="calc on s1";c.textContent=b;await sleep(380);if(my!==STATE.run)break;
+    c.className="calc on s2";await scramble(c,r,260);await sleep(260)}
+  c.className="calc"}
+function shock(){const w=$("shield");w.classList.remove("shk");void w.offsetWidth;w.classList.add("shk")}
+function shake(){const p=$("pr");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake")}
+/* ===== Pengirim ===== */
+const vis=c=>c===" "?"␣":c;
+function renderAscii(){
+  const v=$("msg").value,box=$("ascii"),had=box.querySelectorAll(".ac").length;box.textContent="";
+  if(!v){const p=document.createElement("p");p.className="empty";p.textContent="Ketik pesan untuk melihat kode ASCII.";box.appendChild(p);return}
+  let i=0;for(const ch of v){const s=document.createElement("span"),b=document.createElement("b"),c=document.createElement("span");s.className="ac"+(i>=had?" pop":"");s.style.setProperty("--i",Math.max(0,i-had));i++;b.textContent=ch.charCodeAt(0);c.textContent="“"+vis(ch)+"”";s.append(b,c);box.appendChild(s)}
+}
+function validateMsg(){
+  const v=$("msg").value,err=$("msgErr");
+  if(!v){err.textContent="Ketik pesan dulu sebelum mengirim.";return false}
+  for(const ch of v){const c=ch.charCodeAt(0);
+    if(ch.length>1||BigInt(c)>=STATE.K.n){err.textContent="Karakter “"+ch+"” (kode "+c+") harus lebih kecil dari n = "+STATE.K.n+". Pakai ASCII biasa atau preset yang lebih besar.";return false}}
+  err.textContent="";return true;
+}
+async function send(){
+  if(STATE.busy||!gate()||!validateMsg())return;
+  const text=$("msg").value,codes=[...text].map(c=>c.charCodeAt(0)),ct=codes.map(m=>modPow(BigInt(m),STATE.K.e,STATE.K.n));
+  STATE.busy=true;const my=++STATE.run;STATE.sent=null;sfx.laser();renderCipher();clearReceiver();$("pipe").classList.remove("alert");
+  $("hack").disabled=$("dec").disabled=$("restore").disabled=true;
+  logClear();log("$ rsa --encrypt \""+text+"\"   [kunci publik e="+STATE.K.e+", n="+STATE.K.n+"]","cy");
+  codes.forEach((m,i)=>log("["+(i+1)+"] Karakter '"+text[i]+"' → ASCII "+m+" → Enkripsi: "+m+"^"+STATE.K.e+" mod "+STATE.K.n+" = "+ct[i],"cy"));
+  setTrack(false,"Mengenkripsi dan mengirim paket…");
+  const short=a=>a.slice(0,3).join(" ")+(a.length>3?" …":"");
+  await fly($("p1"),short(codes),"#38BDF8",1100);
+  if(my!==STATE.run)return;
+  hidePkt();
+  $("beat").classList.remove("zap");void $("beat").getBoundingClientRect();$("beat").classList.add("zap");
+  await pulse(codes.slice(0,3).map((m,i)=>["M = "+m,m+"^"+STATE.K.e+" mod "+STATE.K.n,"C = "+ct[i]]),my);if(my!==STATE.run)return;
+  log("→ paket sandi masuk jaringan publik: "+ct.join(" "),"vi");
+  STATE.sent={text,codes,ct};renderCipher();
+  setTrack(false,"Paket tiba di jaringan. Penyadap hanya melihat angka.");
+  $("hack").disabled=$("dec").disabled=false;STATE.busy=false;
+  done(0);render();
+  if(mis()&&STG[STATE.stage].sab){STATE.sab=STG[STATE.stage].sab;attackAI()}
+}
+/* ===== Jaringan ===== */
+function setTrack(on,t){$("track").classList.toggle("on",on);$("trackT").textContent=t}
+const chipVals=()=>[...document.querySelectorAll("#cipher .cc")];
+const fit=el=>{el.style.width=Math.max(5,el.value.length+3)+"ch"};
+function renderCipher(){
+  
+  const box=$("cipher");box.textContent="";STATE.lastN=0;
+  if(!STATE.sent){const p=document.createElement("p");p.className="empty";p.textContent="Belum ada sandi. Kirim pesan dulu.";box.appendChild(p);return}
+  STATE.sent.ct.forEach((c,i)=>{const el=document.createElement("input");
+    el.className="cc pop";el.style.setProperty("--i",i);el.type="text";el.inputMode="numeric";el.autocomplete="off";el.spellcheck=false;el.value=c.toString();el.dataset.orig=el.value;
+    el.maxLength=String(STATE.K.n).length+2;el.setAttribute("aria-label","Sandi karakter ke-"+(i+1));fit(el);
+    el.addEventListener("input",()=>{el.value=el.value.replace(/\D+/g,"");fit(el);el.classList.remove("bad");markChanged();clearReceiver()});
+    box.appendChild(el)});
+}
+function markChanged(f){
+  let n=0;chipVals().forEach(el=>{const c=el.value!==el.dataset.orig;el.classList.toggle("chg",c);if(c)n++});
+  $("restore").disabled=!n;setTrack(n>0,n?"⚠ "+n+" sandi dimanipulasi di jaringan.":"Paket tiba di jaringan. Penyadap hanya melihat angka.");
+  $("pipe").classList.toggle("alert",n>0);if(n>0&&!STATE.lastN)sfx.warn();if(n>STATE.lastN||(f&&n>0))shock();STATE.lastN=n;
+}
+function hack(){
+  if(STATE.busy||!STATE.sent)return;const el=chipVals()[0];if(!el)return;
+  const old=el.value||el.dataset.orig,d=old.split("");d[d.length-1]=String((Number(d[d.length-1]||0)+1)%10);
+  el.value=d.join("");fit(el);el.classList.remove("bad");markChanged(true);clearReceiver();
+  log("⚠ [JARINGAN] Penyerang mengubah 1 digit: "+old+" → "+el.value,"am");render();
+}
+function restore(){
+  if(STATE.busy||!STATE.sent)return;const was=tampered();chipVals().forEach(el=>{el.value=el.dataset.orig;fit(el);el.classList.remove("bad")});
+  markChanged();clearReceiver();log("[JARINGAN] Sandi dipulihkan ke nilai asli.","mu");render();
+  if(was&&mis()){if(STATE.sab>0){toast("🛡️ Dipulihkan… penyadap menyerang lagi!");attackAI()}else toast("🛡️ Paket aman, silakan DEKRIPSI")}
+}
+/* ===== Penerima ===== */
+function setStatus(k,ic,t,d){$("status").className="status"+(k?" "+k:"");$("stIc").textContent=ic;$("stT").textContent=t;$("stD").textContent=d}
+function clearReceiver(){$("out").className="out ph0";$("outT").textContent="Hasil dekripsi muncul di sini";$("outA").textContent="";setStatus("","⏳","Menunggu dekripsi","Belum ada pesan yang didekripsi.");render()}
+const pr=c=>c===32?" ":(c<32||c===127||(c>=128&&c<160)||(c>=768&&c<=879)||(c>=0x2000&&c<=0x206F))?"·":String.fromCharCode(c);
+async function decrypt(){
+  if(STATE.busy||!STATE.sent||STATE.paused)return;
+  if(mis()&&STATE.incoming){toast("⚠ Penyadap sedang menyerang!");return}
+  const els=chipVals();let bad=false;els.forEach(el=>{el.classList.toggle("bad",!el.value);if(!el.value)bad=true});
+  if(bad){setStatus("bad","⚠","Sandi belum lengkap","Isi semua angka sandi atau pulihkan sandi asli.");return}
+  STATE.busy=true;const my=++STATE.run;const v=$("vault");v.classList.remove("spin");void v.offsetWidth;v.classList.add("spin");
+  log("\u00a0");log("$ rsa --decrypt   [kunci privat d="+STATE.K.d+", n="+STATE.K.n+"]","gn");
+  let raw="",shown="";const ms=[],cs=[];
+  els.forEach((el,i)=>{const c=BigInt(el.value),o=STATE.sent.ct[i];cs.push(c);
+    if(c!==o)log("⚠ sandi ke-"+(i+1)+" berubah di jaringan: "+o+" → "+c,"am");
+    const m=modPow(c,STATE.K.d,STATE.K.n),mn=Number(m);ms.push(mn);raw+=String.fromCharCode(mn);shown+=pr(mn);
+    log("["+(i+1)+"] Dekripsi: "+c+"^"+STATE.K.d+" mod "+STATE.K.n+" = "+m+" → '"+pr(mn)+"'"+(c>=STATE.K.n?"  (c ≥ n, dihitung modulo n)":""),"gn")});
+  $("out").className="out";$("outT").textContent="…";$("outA").textContent="";
+  setStatus("","🔓","Mendekripsi…","Paket menuju HP penerima.");
+  await pulse(cs.slice(0,2).map((c,i)=>["C = "+c,c+"^"+STATE.K.d+" mod "+STATE.K.n,"M = "+ms[i]]),my);if(my!==STATE.run)return;
+  const k=$("key");k.classList.remove("spin");void k.getBoundingClientRect();k.classList.add("spin");
+  await fly($("p2"),cs.slice(0,3).join(" ")+(cs.length>3?" …":""),"#F5B82E",1100);
+  hidePkt();if(my!==STATE.run)return;
+  await scramble($("outT"),shown,350);if(my!==STATE.run)return;
+  $("outA").textContent="ASCII hasil: "+ms.join(" ");
+  if(raw===STATE.sent.text){
+    setStatus("ok","✔","Pesan Utuh & Asli","Hasil dekripsi sama persis dengan pesan yang dikirim.");log("✔ Pesan utuh & asli: \""+shown+"\"","gn");
+  }else{
+    $("out").className="out bad";shake();setStatus("bad","⚠","Peringatan: Data Dimanipulasi","Hasil dekripsi berbeda dari pesan yang dikirim.");
+    log("✖ Data dimanipulasi: dikirim \""+STATE.sent.text+"\", diterima \""+shown+"\"","rd");
+  }
+  STATE.busy=false;const ok=raw===STATE.sent.text;render();
+  if(ok){sfx.ok();done(1);if(mis()&&STATE.stage!==3&&!STATE.sab)clearStage()}
+  else{sfx.warn();done(2);if(mis())loseLife()}
+}
+/* ===== Reset & event ===== */
+function resetFlow(){STATE.run++;STATE.busy=false;hidePkt();$("pipe").classList.remove("alert");$("calc").className="calc";STATE.sent=null;renderCipher();$("hack").disabled=$("restore").disabled=$("dec").disabled=true;setTrack(false,"Menunggu paket dari pengirim…");clearReceiver();logClear();secret()?log("$ rsa --intercept  n=187  e=7  (cari p, q)","am"):bootLog();render()}
+function resetAll(){$("preset").value="poster";setKeys("poster");$("msg").value="A";$("msgErr").textContent="";renderAscii();resetFlow()}
+$("msg").addEventListener("input",()=>{renderAscii();$("msgErr").textContent=""});
+$("msg").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+$("send").onclick=send;$("hack").onclick=hack;$("restore").onclick=restore;$("dec").onclick=decrypt;
+$("resetAll").onclick=$("rs").onclick=$("rr").onclick=onReset;
+$("preset").onchange=()=>{clearTimers();setKeys($("preset").value);resetFlow();validateMsg();log("[PRESET] Kunci dihitung ulang dengan Extended Euclidean Algorithm. Kirim pesan lagi.","mu")};
+$("copy").onclick=async()=>{const t=$("log").innerText;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}
+  const b=$("copy");b.classList.add("ok");b.innerHTML='<svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Tersalin';setTimeout(()=>{b.classList.remove("ok");b.textContent="Salin Log"},1700)};
+const FINE=matchMedia("(hover:hover) and (pointer:fine)").matches&&!RM;
+document.addEventListener("pointermove",e=>{const s=e.target.closest&&e.target.closest(".spot");if(s){const r=s.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;s.style.setProperty("--mx",x+"px");s.style.setProperty("--my",y+"px");if(FINE){s.style.setProperty("--rx",((.5-y/r.height)*7).toFixed(2)+"deg");s.style.setProperty("--ry",((x/r.width-.5)*7).toFixed(2)+"deg")}}});
+document.querySelectorAll(".spot").forEach(s=>s.addEventListener("pointerleave",()=>{s.style.setProperty("--rx","0deg");s.style.setProperty("--ry","0deg")}));
+addEventListener("resize",layout);
+/* ===== Kanvas konstelasi matematis ===== */
+(function(){const cv=$("bg"),cx=cv.getContext("2d"),SY=["2","3","5","7","11","13","17","19","23","29","31","37","mod","≡","φ","0","1","e","d"];
+  let W,H,P=[],mx=-999,my=-999;const DPR=Math.min(devicePixelRatio||1,2);
+  function init(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+    P=Array.from({length:Math.round(Math.min(48,W*H/26000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,s:SY[Math.random()*SY.length|0],z:.5+Math.random()*.9,c:Math.random()<.5?"56,189,248":"167,139,250"}));draw()}
+  function draw(step){cx.clearRect(0,0,W,H);cx.textAlign="center";
+    if(step)for(const p of P){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<140&&d>.1){p.x+=dx/d*(140-d)*.012;p.y+=dy/d*(140-d)*.012}
+      p.x+=p.vx;p.y+=p.vy;if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20}
+    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){cx.strokeStyle="rgba(129,140,248,"+((1-d/130)*.22)+")";cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+    for(const p of P){cx.font=Math.round(12*p.z+6)+"px ui-monospace,Consolas,monospace";cx.fillStyle="rgba("+p.c+","+(.18+p.z*.22)+")";cx.fillText(p.s,p.x,p.y)}}
+  addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY});addEventListener("pointerleave",()=>{mx=my=-999});
+  let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(init,150)});init();
+  if(!RM)(function loop(){if(!document.hidden)draw(true);requestAnimationFrame(loop)})();
+})();
+if(window.ResizeObserver)new ResizeObserver(layout).observe($("stage"));
+
+/* ===== v2: fitur tambahan ===== */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),hold=ms=>new Promise(r=>setTimeout(r,ms));
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)};
+const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+function pw(){const o=$("pr1");try{const a=BigInt($("pa").value||0),b=BigInt($("pb").value||0),n=BigInt($("pn").value||0);if(n<2n||a<0n||b<0n)throw 0;
+  const bits=b.toString(2);let r=1n,h="<table><tr><th>bit</th><th>kuadrat</th><th>× a</th></tr>";
+  for(const t of bits){r=r*r%n;const q=r;if(t==="1")r=r*(a%n)%n;h+=`<tr><td>${t}</td><td>${q}</td><td>${t==="1"?r:"—"}</td></tr>`}
+  o.innerHTML=`<div>b = ${b} = <span class="h">${bits}</span><sub>2</sub> (${bits.length} langkah kuadrat-dan-kali)</div>${h}</table><div class="k">${a}^${b} mod ${n} = ${r}</div>`}catch(e){o.textContent="Isi a, b ≥ 0 dan n ≥ 2 (bilangan bulat)."}}
+function eu(){const o=$("er");try{const a=BigInt($("ea").value||0),m=BigInt($("em").value||0);if(a<=0n||m<=0n)throw 0;
+  let r0=m,r1=a,s0=1n,s1=0n,t0=0n,t1=1n,h=`<table><tr><th>q</th><th>r</th><th>s</th><th>t</th></tr><tr><td>—</td><td>${r0}</td><td>${s0}</td><td>${t0}</td></tr><tr><td>—</td><td>${r1}</td><td>${s1}</td><td>${t1}</td></tr>`;
+  while(r1){const q=r0/r1;[r0,r1]=[r1,r0-q*r1];[s0,s1]=[s1,s0-q*s1];[t0,t1]=[t1,t0-q*t1];h+=`<tr><td>${q}</td><td>${r1}</td><td>${s1}</td><td>${t1}</td></tr>`}
+  o.innerHTML=`${h}</table><div>FPB(${a}, ${m}) = <span class="h">${r0}</span> · ${t0}·${a} + ${s0}·${m} = ${r0}</div><div class="k">${r0===1n?a+"⁻¹ mod "+m+" = "+(((t0%m)+m)%m):"Invers tidak ada (FPB ≠ 1)"}</div>`}catch(e){o.textContent="Isi a dan m dengan bilangan bulat positif."}}
+let sel=[];
+function svDraw(){const b=$("sv");b.textContent="";for(let n=1;n<=120;n++){const e=document.createElement("button");e.type="button";e.textContent=n;
+  if(isP(n)){e.className="p"+(n===sel[0]?" a":"")+(n===sel[1]?" b":"");e.setAttribute("aria-label","Bilangan prima "+n);e.onclick=()=>{sel=sel.length>=2?[n]:[...sel,n];svDraw()}}else e.disabled=true;b.appendChild(e)}
+  $("su").disabled=!(sel.length===2&&sel[0]!==sel[1]&&sel[0]*sel[1]>=128);
+  $("sr").textContent=sel.length?"p = "+sel[0]+(sel[1]?", q = "+sel[1]+" → n = "+sel[0]*sel[1]:" · pilih q"):"Klik dua bilangan prima."}
+function custom(p,q,e0){const m=$("ce"),bad=x=>{m.className="res bad";m.textContent=x},fc=n=>{for(let i=2;i*i<=n;i++)if(n%i===0)return i;return 0};
+  if(!(Number.isInteger(p)&&Number.isInteger(q)&&p>=2&&q>=2&&p<=9973&&q<=9973))return bad("p dan q harus bilangan bulat 2–9973.");
+  let f=fc(p);if(f)return bad(p+" bukan prima (habis dibagi "+f+").");f=fc(q);if(f)return bad(q+" bukan prima (habis dibagi "+f+").");
+  if(p===q)return bad("p dan q harus berbeda.");if(p*q<128)return bad("n = p × q minimal 128 agar seluruh ASCII muat.");
+  const P=BigInt(p),Q=BigInt(q),ph=(P-1n)*(Q-1n),E=e0?BigInt(e0):0n;
+  if(E&&(E<2n||E>=ph||gcd(E,ph)!==1n))return bad("e harus 1 < e < φ(n) dan FPB(e, φ(n)) = 1. Di sini φ(n) = "+ph+".");
+  PRESETS.custom=[P,Q,E||undefined];$("cp").value=p;$("cq").value=q;
+  const s=$("preset");if(![...s.options].some(o=>o.value==="custom"))s.add(new Option("Kustom (dari Lab)","custom"));s.value="custom";
+  setKeys("custom");resetFlow();validateMsg();m.className="res";m.innerHTML=`n = ${STATE.K.n} · φ(n) = ${STATE.K.phi} · e = ${STATE.K.e} · d = <span class="k">${STATE.K.d}</span>`;
+  $("keyBox").open=true;log("[KUSTOM] p="+p+", q="+q+" → kunci dihitung ulang dengan Extended Euclidean.","mu");toast("Kunci kustom aktif")}
+const ring=(id,l,c)=>`<div class="rg2" style="--c:var(${c})"><svg viewBox="0 0 84 84" aria-hidden="true"><circle class="t" cx="42" cy="42" r="36"/><circle class="v" id="${id}" cx="42" cy="42" r="36"/></svg><b id="${id}t">—</b>${l}</div>`;
+const setRing=(id,f,t)=>{$(id).style.strokeDashoffset=226*(1-Math.max(0,Math.min(1,f)));$(id+"t").textContent=t};
+function selfTest(){const e=STATE.K.e,d=STATE.K.d,n=STATE.K.n,N=95,R=150;let ok=0,hid=0;
+  for(let m=32;m<=126;m++){const M=BigInt(m),c=modPow(M,e,n);if(c!==M)hid++;if(modPow(c,d,n)===M)ok++}
+  const t0=performance.now();for(let r=0;r<R;r++)for(let m=32;m<=126;m++)modPow(modPow(BigInt(m),e,n),d,n);
+  const us=Math.max(performance.now()-t0,.01)*1000/(N*R),rate=1e6/us;
+  setRing("r1",hid/N,Math.round(hid/N*100)+"%");setRing("r2",rate/1000,us.toFixed(1)+" µs");setRing("r3",ok/N,Math.round(ok/N*100)+"%");
+  $("tr2").innerHTML=`<div><span class="k">${ok}/${N}</span> karakter pulih utuh · ${hid}/${N} sandi ≠ plaintext</div><div>≈ ${Math.round(rate).toLocaleString("id-ID")} karakter/detik (enkripsi + dekripsi). Target cepat: ≥ 1.000.</div>`;
+  log("[UJI] "+ok+"/"+N+" karakter ASCII pulih utuh · "+Math.round(rate)+" karakter/detik","gn")}
+function attack(){const n=Number(STATE.K.n),t0=performance.now();let f=0,s=0;for(let i=2;i*i<=n;i++){s++;if(n%i===0){f=i;break}}
+  const ms=(performance.now()-t0).toFixed(2),o=$("fr");if(!f){o.textContent="Tidak ada faktor: n prima.";return}
+  const P=BigInt(f),Q=STATE.K.n/P,d2=modInv(STATE.K.e,(P-1n)*(Q-1n));
+  o.innerHTML=`<div>Uji pembagi 2…${f}: <span class="h">${s} percobaan</span> (${ms} ms)</div><div>n = ${STATE.K.n} = <span class="k">${P} × ${Q}</span></div><div>φ(n) = ${(P-1n)*(Q-1n)} → d = <span class="h">${d2}</span> ${d2===STATE.K.d?"(sama dengan kunci privat asli)":""}</div><div class="bad">Kunci privat terbongkar karena n sangat kecil.</div><div>Untuk n 2048-bit, cara yang sama butuh ± 10<sup>291</sup> tahun pada 10⁹ percobaan/detik.</div>`;
+  log("[SERANGAN] n="+STATE.K.n+" difaktorkan dalam "+s+" percobaan → d="+d2,"rd")}
+function freq(){const m=new Map(),o=$("fr");for(const ch of $("msg").value){const a=m.get(ch)||{c:modPow(BigInt(ch.charCodeAt(0)),STATE.K.e,STATE.K.n),k:0};a.k++;m.set(ch,a)}
+  const r=[...m].filter(([,a])=>a.k>1);
+  o.innerHTML=r.length?r.map(([ch,a])=>`“${esc(ch)}” muncul ${a.k}× → selalu <span class="h">${a.c}</span>`).join("<br>")+`<div class="bad">Huruf sama menghasilkan sandi sama, sehingga pola terbaca lewat analisis frekuensi. RSA sungguhan memakai padding acak (OAEP).</div>`:"Tidak ada karakter berulang di kolom pesan. Coba ketik “AAAA”."}
+const FM={dec:c=>String(c),hex:c=>"0x"+c.toString(16).toUpperCase().padStart(4,"0"),bin:c=>"0b"+c.toString(2)};
+function enc1(){$("o1").textContent=[...$("ti").value].map(ch=>FM[$("fmt").value](modPow(BigInt(ch.codePointAt(0)),STATE.K.e,STATE.K.n))).join(" ")||"—"}
+function dec1(){const o=$("o2");try{const ts=$("tc").value.split(/[\s,;]+/).filter(Boolean);if(!ts.length){o.textContent="Tempel angka sandi di atas.";return}
+  let out="";const rows=ts.map(t=>{const c=BigInt(t);if(c<0n)throw 0;const m=modPow(c,STATE.K.d,STATE.K.n);out+=pr(Number(m));return`<tr><td>${c}</td><td>${m}</td><td>${esc(pr(Number(m)))}</td></tr>`}).join("");
+  o.innerHTML=`<div class="k">${esc(out)}</div><table><tr><th>c</th><th>c^d mod n</th><th>huruf</th></tr>${rows}</table>`}catch(e){o.textContent="Format angka tidak valid."}}
+const dl=(nm,tx,ty)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([tx],{type:ty}));a.download=nm;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)};
+function share(){const u=new URL(location.href);u.hash=new URLSearchParams({p:STATE.K.p,q:STATE.K.q,e:STATE.K.e,m:$("msg").value}).toString();
+  (navigator.clipboard?navigator.clipboard.writeText(u.href):Promise.reject()).then(()=>toast("Tautan demo disalin"),()=>toast(u.href))}
+const sync=()=>{$("pn").value=STATE.K.n;$("pb").value=STATE.K.e;$("ea").value=STATE.K.e;$("em").value=STATE.K.phi;pw();eu();enc1();dec1()};
+["pa","pb","pn"].forEach(i=>$(i).oninput=pw);["ea","em"].forEach(i=>$(i).oninput=eu);
+$("sa").onclick=async()=>{const c=[...$("sv").children];c.forEach(e=>e.className="");for(const p of[2,3,5,7]){c[p-1].className="p";for(let m=p*p;m<=120;m+=p){c[m-1].className="x";await sleep(25)}}svDraw()};
+$("su").onclick=()=>custom(sel[0],sel[1]);$("cu").onclick=()=>custom(+$("cp").value,+$("cq").value,+$("ce2").value||0);
+$("rings").innerHTML=ring("r1","Efektif","--cy")+ring("r2","Cepat","--vi")+ring("r3","Akurat","--mi");
+$("ta").onclick=selfTest;$("fa").onclick=attack;$("fq").onclick=freq;
+$("ti").oninput=$("fmt").onchange=enc1;$("tc").oninput=dec1;
+$("x1").onclick=()=>{dl("laporan-rsa.txt","Rehan Syah Vahlevi | NIM F1E126073 | Kelas R-001 | Sistem Informasi, Universitas Jambi\np="+STATE.K.p+" q="+STATE.K.q+" n="+STATE.K.n+" phi="+STATE.K.phi+" e="+STATE.K.e+" d="+STATE.K.d+"\n\n"+$("log").innerText,"text/plain");toast("Laporan diunduh")};
+$("x2").onclick=()=>{dl("kunci-rsa.json",JSON.stringify({publik:{e:String(STATE.K.e),n:String(STATE.K.n)},privat:{d:String(STATE.K.d),n:String(STATE.K.n)},p:String(STATE.K.p),q:String(STATE.K.q),phi:String(STATE.K.phi)},null,2),"application/json");toast("Kunci diunduh")};
+$("x3").onclick=$("shr").onclick=share;$("demo").onclick=$("demo2").onclick=demo;
+addEventListener("scroll",()=>{const h=document.documentElement;$("prog").style.width=h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100+"%"},{passive:true});
+/* ===== v3: ringkasan awam, demo hack, cetak ===== */
+function ringkas(){
+  const o=$("out"),m=$("msg").value,codes=STATE.sent?STATE.sent.codes:[...m].map(c=>c.charCodeAt(0)),txt=STATE.sent?STATE.sent.text:m,
+    cts=STATE.sent?chipVals().map(e=>e.value||"?"):(STATE.K?codes.map(c=>String(modPow(BigInt(c),STATE.K.e,STATE.K.n))):[]),
+    cut=(a,n,j)=>a.length>n?a.slice(0,n).join(j)+" …":a.join(j),done=STATE.sent&&!o.classList.contains("ph0"),bad=done&&o.classList.contains("bad"),
+    set=(id,t)=>{const e=$(id);if(e.textContent!==t){e.textContent=t;e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")}};
+  set("f1",txt?"“"+cut([...txt],4,"")+"”":"—");set("f2",codes.length?cut(codes,4," "):"—");set("f3",cts.length?cut(cts,3," "):"—");set("f4",done?"“"+$("outT").textContent+"”":"…");
+  ["g1","g2","g3"].forEach(i=>$(i).classList.toggle("pv",!STATE.sent));$("g4").classList.toggle("pv",!done);$("g4").classList.toggle("bad",bad);
+  $("g4").querySelector("small").textContent=bad?"4 · Pesan rusak!":"4 · Kembali utuh";$("g4").querySelector("span").textContent=bad?"Sandi diubah, hasil kacau":"Dibuka dengan kunci rahasia"}
+$("msg").addEventListener("input",()=>ringkas());$("cipher").addEventListener("input",()=>render());
+function fillReport(){const cv=STATE.sent?chipVals().map(e=>e.value||"0"):[],
+  rows=STATE.sent?STATE.sent.codes.map((m,i)=>{const d=Number(modPow(BigInt(cv[i]),STATE.K.d,STATE.K.n));return`<tr><td>${esc(String.fromCharCode(m))}</td><td>${m}</td><td>${cv[i]}</td><td>${d} → ${esc(pr(d))}</td></tr>`}).join(""):"";
+  $("rpt").innerHTML=`<h1>Laporan Simulasi RSA</h1><p><b>Rehan Syah Vahlevi</b> · NIM: F1E126073 · Kelas: R-001 · Program Studi Sistem Informasi — Universitas Jambi</p><p>Implementasi Aritmetika Modular dan Bilangan Prima pada Sistem Enkripsi Pesan Instan Berbasis Web</p>
+<h2>Parameter kunci</h2><table><tr><th>p</th><th>q</th><th>n = p × q</th><th>φ(n)</th><th>e</th><th>d</th></tr><tr><td>${STATE.K.p}</td><td>${STATE.K.q}</td><td>${STATE.K.n}</td><td>${STATE.K.phi}</td><td>${STATE.K.e}</td><td>${STATE.K.d}</td></tr></table>
+<p>Enkripsi: c ≡ m<sup>e</sup> (mod n) · Dekripsi: m ≡ c<sup>d</sup> (mod n) · e·d ≡ 1 (mod φ(n))</p><h2>Simulasi terakhir</h2>`+
+  (STATE.sent?`<table><tr><th>Karakter</th><th>ASCII (m)</th><th>Sandi (c)</th><th>Hasil dekripsi</th></tr>${rows}</table><p>Status: ${esc($("stT").textContent+" — "+$("stD").textContent)}</p>`:"<p>Belum ada pesan yang dikirim.</p>")+
+  `<h2>Log perhitungan</h2><pre>${esc($("log").innerText)}</pre><p>Dicetak: ${new Date().toLocaleString("id-ID")}</p>`}
+$("x4").onclick=()=>{fillReport();print()};addEventListener("beforeprint",fillReport);
+
+/* ===== v4: modal panduan ===== */
+{const g=$("guide");let down=null;
+  $("guideBtn").onclick=()=>{if(!g.open){g.showModal();g.scrollTop=0}};
+  $("guideX").onclick=()=>g.close();
+  g.addEventListener("pointerdown",e=>{down=e.target});
+  g.addEventListener("click",e=>{if(e.target===g&&down===g)g.close()});
+  g.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const id=b.dataset.go,t=id==="demo"?document.querySelector(".bar"):$(id);g.close();showFor(t);
+    requestAnimationFrame(()=>{t.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});if(id==="demo")$("demo").focus({preventScroll:true})})});
+}
+
+
+/* ===== v7: tab arena ===== */
+const TABS={stage:"tp-arena",term:"tp-log",lab:"tp-lab",sec:"tp-sec",tools:"tp-tools"};
+function tab(id){document.querySelectorAll(".tabp").forEach(p=>p.classList.toggle("on",p.id===id));
+  document.querySelectorAll(".nav a").forEach(a=>{const on=TABS[a.hash.slice(1)]===id;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+  if(id==="tp-log"){const t=$("term");t.classList.remove("shut");t.inert=false;$("log").scrollTop=$("log").scrollHeight}
+  layout()}
+function showFor(el){const p=el&&el.closest&&el.closest(".tabp");if(p&&!p.classList.contains("on"))tab(p.id)}
+document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const id=TABS[a.hash.slice(1)];if(id==="tp-log")term(true);tab(id);const r=$(id).getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-70,behavior:RM?"auto":"smooth"})}));
+
+/* ===== Game: satu alur state ===== */
+const STG=[{nm:"Kurir Poster",t:90,sab:0},{nm:"Kata Rahasia",t:60,sab:0},{nm:"Serangan Penyadap",t:75,sab:1},{nm:"Pemburu Kunci",t:45,sab:0},{nm:"Bos Terakhir",t:120,sab:2}],XPM=[100,100,150,150];
+let goal="ps",sound=true,au=null,raf=0;const timers=new Set();
+try{sound=localStorage.getItem("rsa-suara")!=="off"}catch(e){}
+const auto=()=>$("cap").classList.contains("on"),mis=()=>STATE.mode==="mission"&&!auto()&&!STATE.paused;
+function secret(){return STATE.mode==="mission"&&STATE.stage===3}
+const later=(fn,ms)=>{const id=setTimeout(()=>{timers.delete(id);fn()},ms);timers.add(id)};
+const stopTimer=()=>{clearInterval(STATE.tick);STATE.tick=0};
+function clearTimers(){
+  STATE.epoch++;STATE.run++;STATE.busy=false;stopTimer();timers.forEach(clearTimeout);timers.clear();cancelAnimationFrame(raf);
+  STATE.sab=0;STATE.incoming=false;
+  ["flash","alx","cap"].forEach(i=>$(i).classList.remove("on"));
+  ["sd","win"].forEach(i=>{if($(i).open)$(i).close()});
+  document.querySelectorAll(".xpf,.pt").forEach(e=>e.remove());$("confetti").getContext("2d").clearRect(0,0,9999,9999);hidePkt();
+}
+function startTimer(){stopTimer();STATE.tick=setInterval(()=>{
+  if(!mis()||document.querySelector(".gd[open]"))return;
+  if(--STATE.time<=0){toast("⏰ Waktu habis!");STATE.time=STG[STATE.stage].t;loseLife()}else hud()},1000)}
+function tone(list,type,vol){if(!sound)return;try{au=au||new(window.AudioContext||window.webkitAudioContext)();if(au.state==="suspended")au.resume();
+  list.forEach(([f,at,d])=>{const o=au.createOscillator(),g=au.createGain(),t=au.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(au.destination);o.start(t);o.stop(t+d)})}catch(e){}}
+const sfx={blip:()=>tone([[880,0,.07],[1320,.08,.09]],"square",.04),
+  laser:()=>tone([[1500,0,.05],[1100,.05,.05],[800,.1,.06],[520,.16,.08],[340,.23,.12]],"sawtooth",.04),
+  warn:()=>tone([[880,0,.18],[560,.18,.18],[880,.36,.18],[560,.54,.18],[880,.72,.18],[560,.9,.22]],"square",.05),
+  ok:()=>tone([[392,0,.12],[523,.12,.12],[659,.24,.12],[784,.36,.12],[1047,.48,.5],[784,.48,.5]],"triangle",.1),
+  fan:()=>tone([[523,0,.15],[523,.16,.15],[523,.32,.15],[659,.48,.3],[587,.8,.15],[784,.96,.6],[1047,.96,.6]],"square",.06),
+  up:()=>tone([[660,.5,.1],[880,.6,.1],[1100,.7,.1],[1320,.8,.1],[1760,.9,.5]],"sine",.1)};
+function confetti(){if(RM)return;cancelAnimationFrame(raf);const cv=$("confetti"),c=cv.getContext("2d"),W=cv.width=innerWidth,H=cv.height=innerHeight,col=["#38BDF8","#A78BFA","#F5B82E","#34D399"];
+  const P=Array.from({length:130},(_,i)=>({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,s:5+Math.random()*6,a:Math.random()*6,c:col[i%4]})),t0=performance.now();
+  (function f(t){c.clearRect(0,0,W,H);if(t-t0>3800)return;P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=p.c;c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()});raf=requestAnimationFrame(f)})(t0)}
+function boom(el,em,n){if(RM)return;const r=el.getBoundingClientRect();
+  for(let i=0;i<n;i++){const s=document.createElement("b"),a=Math.PI*2*i/n,d=60+Math.random()*80;s.className="pt";s.textContent=em[i%em.length];
+    s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+function xpf(t,bad){if(RM)return;const e=document.createElement("div");e.className="xpf"+(bad?" bd":"");e.textContent=t;e.style.left="50%";e.style.top="45%";document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}
+const rank=()=>STATE.xp>=500?"Master Kriptografi":STATE.xp>=200?"Penjaga Brankas":STATE.xp>=100?"Analis Sandi":"Agen Pemula";
+const LV=()=>STATE.xp>=500?4:STATE.xp>=200?3:STATE.xp>=100?2:1;
+const tampered=()=>!!STATE.sent&&chipVals().some(e=>e.value!==e.dataset.orig);
+function render(){hud();ringkas()}
+function hud(){
+  const m=STATE.mode==="mission",bad=$("out").classList.contains("bad"),open=!bad&&!!$("outA").textContent,t=tampered(),got=STATE.got,xp=STATE.xp;
+  if(m)$("lvl").textContent="Lv."+LV();$("stg").textContent=m?"STAGE "+(STATE.stage+1)+"/5":"🧪 BEBAS";
+  if(m){$("sc").textContent="SKOR "+STATE.score+" · x"+STATE.combo;$("tm").textContent="⏱ "+STATE.time+"s";$("tm").classList.toggle("low",!STATE.paused&&STATE.time<=10)}
+  $("rank").textContent=rank();$("xpn").textContent=xp+" / 500 XP";if(m)$("xpfill").style.width=xp/5+"%";$("xpbar").setAttribute("aria-valuenow",xp);$("xpbar").title=xp+" / 500 XP";
+  const lv=m?STATE.lives:(t?2:3);if(m)[...$("hp").children].forEach((h,i)=>h.classList.toggle("lost",i>=lv));$("hp").setAttribute("aria-label","Integritas data: "+lv+" dari 3 nyawa");
+  [...$("badges").children].forEach((li,i)=>{li.classList.toggle("got",!!got[i]);li.setAttribute("aria-label",li.textContent+(got[i]?" (didapat)":" (terkunci)"))});
+  let title,txt;goal=!STATE.sent?"ps":t?"restore":"pr";
+  if(m){const s=STATE.stage,w=STATE.target;title="Misi: "+STG[s].nm;
+    txt=["Kirim “A”, lalu dekripsi (65 → 2790 → 65).","Kirim dan buka kata “"+w+"”.","Kata “"+w+"”: pulihkan sabotase sebelum dekripsi.","Faktorkan n = 187 (e = 7), bongkar d.","Pakai prima sendiri (⚙️), kirim ≥3 huruf, tangkal 2 sabotase."][s];
+    if(s===3)goal="s4";else if(s===4&&STATE.K&&STATE.K.p===61n&&STATE.K.q===53n)goal="keyBox"}
+  else{title="🧪 Mode Eksperimen Bebas";txt="Bebas mencoba enkripsi, simulasi hack, pemulihan, maupun lab rumus tanpa batas.";goal="ps"}
+  if(!leaving)HUDX.forEach(i=>$(i).hidden=!m);
+  $("qT").textContent=title;$("qD").textContent=txt;$("quest").classList.remove("win");
+  $("send").classList.toggle("glow",!STATE.busy&&!STATE.sent);$("hack").classList.toggle("glow",goal==="hack");$("dec").classList.toggle("glow",!!STATE.sent&&!open&&!bad&&!t);
+  $("restore").classList.toggle("glow",t);
+  $("sig").className="sig"+(t?" bad":STATE.sent?" on":"");$("sig").textContent=t?"● SABOTASE! Sandi diubah":STATE.sent?"● Paket terdeteksi":"● Memindai jalur…";
+  $("shield").parentElement.classList.toggle("danger",t);
+  $("vault").classList.toggle("bad",bad);$("vault").classList.toggle("open",open);$("vaultT").textContent=bad?"🚨 Data Rusak!":open?"🔓 Terbuka Utuh":"🔒 Terkunci";
+  if(t&&!STATE.wasT){$("alx").classList.add("on");$("flash").classList.add("on");later(()=>{$("alx").classList.remove("on");$("flash").classList.remove("on")},1600)}
+  if(!t){$("alx").classList.remove("on")}
+  if(open&&!STATE.wasOpen)boom($("vault"),["✨","⭐","💛"],18);
+  if(bad&&!STATE.wasBad){boom($("vault"),["💥","🔥"],12);shake()}
+  STATE.wasT=t;STATE.wasOpen=open;STATE.wasBad=bad;
+}
+function done(i){}
+function win(){const L=[["🎖️ Pangkat","Lv."+LV()+" · "+rank()],["⭐ XP",STATE.xp+" / 500"],["🔑 Kunci aktif","p="+STATE.K.p+", q="+STATE.K.q+", n="+STATE.K.n+", e="+STATE.K.e+", d="+STATE.K.d]];
+  if(STATE.mode==="mission")L.push(["🎯 Skor akhir",STATE.score],["❤️ Nyawa tersisa",STATE.lives+" / 3"]);
+  $("wnL").innerHTML=L.map(([a,b])=>"<li><b>"+a+":</b> "+b+"</li>").join("");if(!$("win").open)$("win").show()}
+function dlg(t,items,b1,f1,b2,f2){$("sdT").textContent=t;$("sdL").innerHTML=items.map(x=>"<li>"+x+"</li>").join("");
+  $("sdB1").textContent=b1;$("sdB1").onclick=()=>{$("sd").close();f1()};const B=$("sdB2");B.hidden=!b2;if(b2){B.textContent=b2;B.onclick=()=>{$("sd").close();f2()}}if(!$("sd").open)$("sd").show()}
+function loseLife(){if(STATE.mode!=="mission"||STATE.over)return;STATE.lives--;STATE.combo=1;const h=$("hp").children[STATE.lives];if(h){h.classList.remove("brk");void h.offsetWidth;h.classList.add("brk")}
+  xpf("💔 -1 ❤️",true);sfx.warn();$("flash").classList.add("on");later(()=>$("flash").classList.remove("on"),1500);hud();
+  if(STATE.lives<=0){clearTimers();STATE.over=STATE.paused=true;dlg("💀 GAME OVER",["🎯 Skor akhir: <b>"+STATE.score+"</b>","🏁 Stage tercapai: "+(STATE.stage+1)+" / 5"],"↻ Coba Lagi",()=>setMode("mission"),"🧪 Mode Bebas",()=>setMode("free"))}}
+function clearStage(){if(STATE.over)return;STATE.paused=true;stopTimer();
+  const i=STATE.stage,base=100*(i+1),bonus=Math.max(0,STATE.time)*5,c=STATE.combo,pts=(base+bonus)*c;STATE.score+=pts;STATE.combo=Math.min(5,c+1);
+  STATE.xp=Math.min(500,STATE.xp+100);STATE.got[i]=true;hud();xpf("+100 XP!");
+  later(()=>{if(i===4){confetti();sfx.fan();win()}
+    else dlg("✅ STAGE CLEAR!",["🏁 "+STG[i].nm,"⭐ Dasar "+base+" + ⏱ bonus "+bonus,"🔥 Combo x"+c+" = <b>+"+pts+"</b>","🎯 Skor: "+STATE.score],"Stage Berikutnya ▶",()=>startStage(i+1))},1100)}
+function startStage(i,keep){
+  clearTimers();STATE.mode="mission";STATE.stage=i;STATE.paused=STATE.over=false;STATE.time=keep||STG[i].t;
+  STATE.target=i===0?"A":i<3?["UNJA","RSA","MOD"][Math.random()*3|0]:"";
+  const four=i===3;$("s4").hidden=!four;$("tp-arena").classList.toggle("s4mode",four);$("s4o").textContent="";$("s4p").value=$("s4q").value="";
+  resetAll();$("msg").value=i===0?"A":"";
+  if(four){$("keyBox").open=false;STATE.K=makeKeys(11n,17n,7n);showKeys();resetFlow()}
+  renderAscii();render();startTimer();
+  requestAnimationFrame(()=>{layout();if(four){tab("tp-arena");$("s4p").focus()}});toast("STAGE "+(i+1)+": "+STG[i].nm)}
+/* animasi ganti mode: timer terpisah dari timer game */
+const HUDX=["lvl","sc","xpbar","hp","tm","qGo"],MODECLS=["mode-sweep","mode-anim","mode-out","mode-pop","mode-text","mode-fade","mode-stage","mode-glow"];let leaving=false,booted=false,pipeRaf=0;
+function clearAnim(){clearTimeout(STATE.modeAnimId);STATE.modeAnimId=0;cancelAnimationFrame(pipeRaf);leaving=false;
+  document.querySelectorAll(MODECLS.map(c=>"."+c).join()).forEach(e=>{e.classList.remove(...MODECLS);e.style.removeProperty("--d")});
+  [$("hud"),$("quest")].forEach(e=>e.getAnimations().forEach(a=>{if(a.id==="flip")a.cancel()}));requestAnimationFrame(layout)}
+function play(el,cls,d=0){el.style.setProperty("--d",d+"ms");void el.offsetWidth;el.classList.add(cls)}
+/* jalankan perubahan layout lalu haluskan lebar #quest dan tinggi #hud */
+function flip(change){const q=$("quest"),h=$("hud"),x=q.offsetLeft,y=h.offsetHeight;change();
+  const dx=x-q.offsetLeft,y2=h.offsetHeight,o={duration:420,easing:"cubic-bezier(.16,1,.3,1)",id:"flip"};
+  if(dx)q.animate([{marginLeft:dx+"px"},{marginLeft:"0px"}],o);if(y!==y2)h.animate([{height:y+"px"},{height:y2+"px"}],o)}
+function followPipe(ms){const end=performance.now()+ms;(function f(t){layout();if(t<end)pipeRaf=requestAnimationFrame(f)})(performance.now())}
+function animIn(){["lvl","stg","sc","xpbar","hp","tm","qGo"].forEach((i,n)=>play($(i),"mode-anim",n*40));
+  play($("qT"),"mode-text");play($("qD"),"mode-text",40);play($("quest"),"mode-glow");play($("hud"),"mode-sweep");
+  [...document.querySelectorAll("#stage>section"),$("ringkas")].forEach((e,n)=>play(e,"mode-stage",n*40));play($("pipe"),"mode-stage",40);
+  followPipe(800);STATE.modeAnimId=setTimeout(clearAnim,850)}
+function animOut(){HUDX.forEach(i=>play($(i),"mode-out"));play($("stg"),"mode-pop");play($("quest").firstElementChild,"mode-fade");play($("hud"),"mode-sweep");followPipe(700);
+  STATE.modeAnimId=setTimeout(()=>{leaving=false;flip(()=>HUDX.forEach(i=>{$(i).hidden=true;$(i).classList.remove("mode-out")}));STATE.modeAnimId=setTimeout(clearAnim,450)},280)}
+function setMode(m){
+  const animate=booted&&!RM&&(STATE.mode!==m||leaving);clearAnim();leaving=animate&&m==="free";
+  clearTimers();Object.assign(STATE,{mode:m,stage:0,score:0,combo:1,lives:3,xp:0,got:[false,false,false,false],paused:false,over:false});
+  const isM=m==="mission";$("modeBtn").textContent=isM?"🎯 Mode Misi":"🧪 Mode Bebas";$("modeBtn").classList.toggle("cy",isM);$("modeBtn").classList.toggle("gh",!isM);
+  $("hud").classList.toggle("is-free",m!=="mission");
+  if(m==="mission"){if(animate){flip(()=>startStage(0));animIn()}else startStage(0);return}
+  $("s4").hidden=true;$("tp-arena").classList.remove("s4mode");resetAll();render();toast("🧪 Mode Bebas: eksperimen tanpa batas");requestAnimationFrame(layout);if(animate)animOut()}
+function onReset(){if(STATE.mode!=="mission"){clearTimers();resetAll();return}
+  if(STATE.over||(STATE.stage===4&&STATE.paused))setMode("mission");else startStage(STATE.paused?STATE.stage+1:STATE.stage,STATE.paused?0:STATE.time)}
+function gate(){if(STATE.paused)return false;if(!mis())return true;const i=STATE.stage,v=$("msg").value,no=t=>{$("msgErr").textContent=t;sfx.warn();return false};
+  if(i<3){if(STATE.K.p!==61n||STATE.K.q!==53n){$("preset").value="poster";setKeys("poster");resetFlow();return no("Stage ini wajib kunci poster. Kunci sudah dikembalikan.")}
+    if(v!==STATE.target)return no("Target misi: ketik “"+STATE.target+"”")}
+  if(i===4){if(v.length<3)return no("Minimal 3 karakter.");if(STATE.K.p===61n&&STATE.K.q===53n){$("keyBox").open=true;return no("Pilih pasangan prima lain di ⚙️ Kunci (p,q).")}}
+  return true}
+function attackAI(){STATE.incoming=true;later(()=>{STATE.incoming=false;if(STATE.sent&&!tampered()&&mis()){STATE.sab--;hack()}},750)}
+/* demo: batal otomatis bila reset / pindah mode */
+async function playDemo(steps){
+  if(STATE.mode!=="free")setMode("free");else{clearTimers();resetAll()}
+  const ep=STATE.epoch;tab("tp-arena");$("stage").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});
+  for(const[text,ms,act]of steps){if(text){$("cap").innerHTML=typeof text==="function"?text():text;$("cap").classList.add("on")}
+    if(act)await act();if(ep!==STATE.epoch)return;await hold(ms);if(ep!==STATE.epoch)return}
+  $("cap").classList.remove("on")}
+function demo(){playDemo([["<b>1/5</b> Kunci dari p = 61 dan q = 53: n = 3233, φ(n) = 3120, e = 17, d = 2753.",2800],
+  ["<b>2/5</b> “A” menjadi ASCII 65, lalu dienkripsi: 65<sup>17</sup> mod 3233 = 2790.",900,send],
+  ["<b>3/5</b> Penyadap hanya melihat angka 2790, bukan huruf A.",2800],
+  ["<b>4/5</b> Penerima memakai d = 2753: 2790<sup>2753</sup> mod 3233 = 65.",700,decrypt],
+  ["<b>5/5</b> Pesan kembali utuh: 65 → 2790 → 65.",3400]])}
+function demoHack(){playDemo([["<b>1/4</b> “A” dienkripsi menjadi <b>2790</b> lalu dikirim.",2000,send],
+  ["<b>2/4</b> Penyadap mengubah <b>2790</b> menjadi <b>2791</b>.",2200,hack],
+  ["<b>3/4</b> Penerima mendekripsi sandi yang sudah diubah. Hasilnya bukan 65 lagi.",2800,decrypt],
+  ["<b>4/4</b> <b>Data Dimanipulasi</b>. Sistem nyata menambah tanda tangan digital agar pemalsuan ketahuan.",4800]])}
+$("demo").onclick=$("demo2").onclick=$("autoGo").onclick=demo;$("demoH").onclick=demoHack;
+$("s4go").onclick=()=>{if(!secret()||STATE.paused)return;const P=$("s4p"),Q=$("s4q"),p=+P.value,q=+Q.value,o=$("s4o");
+  if(!P.value||!Q.value){o.textContent="Isi p dan q dulu.";(P.value?Q:P).focus();return}
+  if(!(p*q===187&&isP(p)&&isP(q))){o.textContent="✖ "+p+" × "+q+" = "+p*q+" (belum tepat).";const b=$("s4");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");loseLife();return}
+  const f=BigInt((p-1)*(q-1)),d=modInv(7n,f);o.textContent="✔ 187 = "+p+" × "+q+" → φ(n) = "+f+" → d = "+d;
+  log("✔ [SERANGAN] n=187 = "+p+" × "+q+"; d="+d,"gn");STATE.paused=true;stopTimer();sfx.ok();boom($("s4"),["🔓","✨","⭐"],16);later(clearStage,1300)};
+["s4p","s4q"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("s4go").click()}}));
+["ta","fa"].forEach(i=>$(i).addEventListener("click",()=>done(3)));
+["pa","pb","pn","ea","em"].forEach(i=>$(i).addEventListener("input",()=>done(3)));
+const go=(el,block)=>{showFor(el);requestAnimationFrame(()=>el.scrollIntoView({behavior:RM?"auto":"smooth",block:block||"center"}))};
+$("toCustom").onclick=()=>{go($("cp"));$("cp").focus({preventScroll:true})};
+function term(on){$("term").classList.toggle("shut",!on);$("term").inert=!on;$("termBtn").setAttribute("aria-expanded",on);if(on)$("log").scrollTop=$("log").scrollHeight}
+$("qGo").onclick=()=>{if(goal==="keyBox")$("keyBox").open=true;go($(goal),goal==="lab"?"start":"center")};
+const sndBtn=()=>{$("sndBtn").textContent=sound?"🔊 SFX":"🔇 SFX";$("sndBtn").setAttribute("aria-pressed",sound)};
+$("sndBtn").onclick=()=>{sound=!sound;try{localStorage.setItem("rsa-suara",sound?"on":"off")}catch(e){}sndBtn();sfx.blip()};
+$("modeBtn").onclick=()=>setMode(STATE.mode==="mission"?"free":"mission");
+$("keyBtn").onclick=()=>{if(secret()){toast("🔒 Kunci disembunyikan di Stage 4");return}tab("tp-arena");const k=$("keyBox");k.open=!k.open;requestAnimationFrame(layout)};
+{const p=$("prof");$("profBtn").onclick=()=>{hud();const m=STATE.mode==="mission";
+  [$("rank").parentElement,$("badges"),$("gameReset").parentElement].forEach(e=>e.style.display=m?"":"none");$("profFree").hidden=m;$("profS").textContent="Skor "+STATE.score+" · XP "+STATE.xp+"/500 · Lv."+LV();p.showModal()};$("profX").onclick=()=>p.close();p.addEventListener("click",e=>{if(e.target===p)p.close()})}
+$("gameReset").onclick=()=>{$("prof").close();setMode(STATE.mode);toast("Progres direset")};
+$("wnAgain").onclick=()=>setMode(STATE.mode);
+$("wnNext").onclick=()=>{$("win").close();tab("tp-tools");go($("x4"))};
+$("sd").addEventListener("cancel",e=>e.preventDefault());
+/* init */
+{const h=new URLSearchParams(location.hash.slice(1)),link=+h.get("p")&&+h.get("q");
+  tab("tp-arena");svDraw();sndBtn();setMode(link||h.has("demo")?"free":"mission");
+  if(link){custom(+h.get("p"),+h.get("q"),+h.get("e")||0);const m=h.get("m");if(m){$("msg").value=m.slice(0,24);renderAscii();ringkas()}}
+  if(h.has("demo"))later(demo,900);booted=true}
+</script>
+</body>
+</html>
