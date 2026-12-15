@@ -21,7 +21,7 @@
 
 <br>
 
-<img src="Poster_Cryptography.png" alt="Poster Akademik" width="720">
+<img src="Poster_Kriptografi.png" alt="Poster Akademik" width="720">
 
 </div>
 
